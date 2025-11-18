@@ -1,0 +1,372 @@
+\documentclass[12pt,a4paper,UTF8]{ctexart}
+\usepackage[top=2cm, bottom=3cm, left=2.5cm, right=2.5cm]{geometry} % 页边距
+\usepackage{amsmath,amssymb}    % 数学公式
+\usepackage{graphicx}           % 图片插入
+\usepackage{booktabs}           % 专业表格
+\usepackage{multirow}            % 表格跨行
+\usepackage{listings}
+\usepackage{bussproofs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{multirow}   % 合并行
+\usepackage{hhline}     % 绘制自定义水平线
+\usepackage{array}      % 调整列格式
+\usepackage[colorlinks=true]{hyperref} % 超链接
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathpartir}
+\usepackage{amsthm}
+\usepackage{longtable}
+\usepackage{algorithm}
+\usetikzlibrary{positioning,calc,arrows.meta}
+\usepackage{algpseudocode}
+\usepackage{algorithmicx}
+\usepackage[english]{babel}
+\theoremstyle{plain}
+\newtheorem{theorem}{\indent Theorem}
+\newtheorem{lemma}[theorem]{\indent Lemma}
+\newtheorem{conjecture}[theorem]{\indent Conjecture}
+\newtheorem{note}[theorem]{\indent Notation}
+\newtheorem{proposition}[theorem]{\indent Proposition}
+\newtheorem{corollary}[theorem]{\indent 推论}
+\newtheorem{definition}{\indent Definition}
+\newtheorem{example}{\indent Example}
+\newtheorem{remark}{\indent Remark}
+\newenvironment{solution}{\begin{proof}[\indent\bf Solution]}{\end{proof}}
+\renewcommand{\proofname}{\indent\bf Proof}
+\lstset{
+ language=c++, % 设置语言
+ basicstyle=\ttfamily, % 设置字体族
+ breaklines=true, % 自动换行
+ keywordstyle=\bfseries\color{Aquamarine}, % 设置关键字为粗体，颜色为 NavyBlue
+ morekeywords={}, % 设置更多的关键字，用逗号分隔
+ emph={self}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置代码与边框的距离
+}
+
+
+
+\def\ctime{\bf{TIME}}
+\def\cspace{\bf{SPACE}}
+\def\ncone{\bf{NC^1}}
+\def\logsp{\bf{L}}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+
+\title{\bf{Lab4 Answers}}
+\author{Yanqiao Chen(12412115), SUSTech, Shenzhen\\
+        Instructor: Dr.Pietro S. Oliveto}
+
+\begin{document}
+\setlength{\arrayrulewidth}{0.4pt}
+\newcommand{\thickline}{\noalign{\hrule height 2pt}}
+
+\maketitle
+
+\section{Question 4.1} 
+\begin{center}
+\begin{tikzpicture}
+  % 定义数字
+  \def\nums{34,20,21,16,14,11,3,14,17,13}
+
+  % 画框
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+As $leftchild(i) = 2i$, $rightchild(i) = 2i + 1$, we check the array as follow: 
+\begin{itemize}
+    \item A[1] = 34, leftchild = A[2] = 20, rightchild = A[3] = 21, satisfy max-heap property.
+    \item A[2] = 20, leftchild = A[4] = 16, rightchild = A[5] = 14, satisfy max-heap property.
+    \item A[3] = 21, leftchild = A[6] = 11, rightchild = A[7] = 3, satisfy max-heap property.
+    \item A[4] = 16, leftchild = A[8] = 14, rightchild = A[9] = 17, this violates the property!
+    \item A[5] = 14, leftchild = A[10] = 13, satisfy max-heap property.
+    \item A[6] = 11, is a leaf, satisfy max-heap property.
+    \item A[7] = 3, is a leaf, satisfy max-heap property.
+    \item A[8] = 14, is a leaf, satisfy max-heap property.
+    \item A[9] = 17, is a leaf, satisfy max-heap property.
+    \item A[10] = 13, is a leaf, satisfy max-heap property.
+\end{itemize}
+We can draw it as a max-heap as follow:
+\begin{center}
+\begin{tikzpicture}[level distance=1.5cm,
+  level 1/.style={sibling distance=6cm},
+  level 2/.style={sibling distance=3cm},
+  level 3/.style={sibling distance=1.5cm}]
+  \node {34}
+    child {node {20}
+      child {node {16}
+        child {node {14}}
+        child {node {17}}}
+      child {node {14}
+        child {node {13}}}}
+    child {node {21}
+      child {node {11}}
+      child {node {3}}};
+\end{tikzpicture}
+\end{center}
+Thus, the array is not a max heap.
+
+\section{Question 4.2}
+The provided array is as follow:
+\begin{center}
+\begin{tikzpicture}
+  % 定义数字
+  \def\nums{12,10,4,2,9,6,5,25,8}
+
+  % 画框
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+We can draw a binary tree after $BuildMaxHeap$ as follow:
+\begin{center}
+\begin{tikzpicture}[level distance=1.5cm,
+  level 1/.style={sibling distance=6cm},
+  level 2/.style={sibling distance=3cm},
+  level 3/.style={sibling distance=1.5cm}]
+  \node {25}
+    child {node {10}
+      child {node {2}
+        child {node {25}}
+        child {node {8}}}
+      child {node {9}}}
+    child {node {4}
+      child {node {6}}
+      child {node {5}}};
+\end{tikzpicture}
+\end{center}
+
+And after $MaxHeapify$ each time, we show the iteration as follow:
+\begin{center}
+\begin{tikzpicture}[level distance=1.5cm,
+  level 1/.style={sibling distance=6cm},
+  level 2/.style={sibling distance=3cm},
+  level 3/.style={sibling distance=1.5cm}]
+  \node {25}
+    child {node {12}
+      child {node {10}
+        child {node {2}}
+        child {node {8}}}
+      child {node {9}}}
+    child {node {6}
+      child {node {4}}
+      child {node {5}}};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[level distance=1.5cm,
+  level 1/.style={sibling distance=6cm},
+  level 2/.style={sibling distance=3cm},
+  level 3/.style={sibling distance=1.5cm}]
+  \node {12}
+    child {node {10}
+      child {node {8}
+        child {node {2}}}
+      child {node {9}}}
+    child {node {6}
+      child {node {4}}
+      child {node {5}}};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[level distance=1.5cm,
+  level 1/.style={sibling distance=6cm},
+  level 2/.style={sibling distance=3cm},
+  level 3/.style={sibling distance=1.5cm}]
+  \node {10}
+    child {node {9}
+      child {node {8}}
+      child {node {2}}}
+    child {node {6}
+      child {node {4}}
+      child {node {5}}};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[level distance=1.5cm,
+  level 1/.style={sibling distance=6cm},
+  level 2/.style={sibling distance=3cm},
+  level 3/.style={sibling distance=1.5cm}]
+  \node {8}
+    child {node {5}
+      child {node {4}}
+      child {node {2}}}
+    child {node {6}};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[level distance=1.5cm,
+  level 1/.style={sibling distance=6cm},
+  level 2/.style={sibling distance=3cm},
+  level 3/.style={sibling distance=1.5cm}]
+  \node {6}
+    child {node {5}
+      child {node {4}}
+      child {node {2}}};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[level distance=1.5cm,
+  level 1/.style={sibling distance=6cm},
+  level 2/.style={sibling distance=3cm},
+  level 3/.style={sibling distance=1.5cm}]
+  \node {5}
+    child {node {4}
+      child {node {2}}};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[level distance=1.5cm,
+  level 1/.style={sibling distance=6cm},
+  level 2/.style={sibling distance=3cm},
+  level 3/.style={sibling distance=1.5cm}]
+  \node {4}
+    child {node {2}};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[level distance=1.5cm,
+  level 1/.style={sibling distance=6cm},
+  level 2/.style={sibling distance=3cm},
+  level 3/.style={sibling distance=1.5cm}]
+  \node {4};
+\end{tikzpicture}
+\end{center}
+
+Thus, the sorted array is:
+\begin{center}
+2, 4, 5, 6, 8, 9, 10, 12, 25
+\end{center}
+
+\section{Question 4.3}
+\subsection{Pseudocode}
+\begin{algorithm}
+\caption{MAX-HEAPIFY(A, i)}
+\begin{algorithmic}[1]
+\While{2*i <= A.length}
+    \State $l \leftarrow leftchild(i)$
+    \State $r \leftarrow rightchild(i)$
+    \If{$A[l] > A[i]$}
+        \State $largest \leftarrow l$
+    \Else
+        \State $largest \leftarrow i$
+    \EndIf
+    \If{$r \leq A.length$ and $A[r] > A[largest]$}
+        \State $largest \leftarrow r$
+    \EndIf
+    \If{$largest \neq i$}
+        \State exchange $A[i]$ with $A[largest]$
+        \State $i \leftarrow largest$
+    \Else
+        \State break
+    \EndIf  
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Proof of correctness}
+\begin{proof} 
+  We prove the correctness of this algorithm by using loop invariant. Let the loop invariant be: all the nodes other than node $i$ obey the max-heap property. (This do not include node $i$, as it may or may not obey the max-heap property.)
+  \begin{itemize}
+    \item \textbf{Initialization:} At the start of the algorithm, the only node that disobeys the max-heap property in the tree with root $i$ is the root itself.
+    \item \textbf{Maintenance:} Suppose that the loop invariant holds at the start of the loop. If node $i$ is larger than both children, then the algorithm terminates. If not, we have to choose at least one child. According to the algorithm, we exchange the number at node $i$ with the bigger one within the left and right child. 
+                                After the exchange, the largest child is now the parent of node $i$ and the other child. All the values in the subtree with root $i$ are smaller than the largest child. This is because, before the exchange, the subtree whose root is the largest child is a max-heap, thus all the element below is smaller than it. After the exchange, all the element in the subtree is smaller than the largest child. Thus in the following loops, the left and right child of the largest child will not be larger than the largest child, then it obey the max-heap property. Because the exchange do not influence other node except the largest child, thus, the loop invariant holds. 
+    \item \textbf{Termination:} The loop terminates when $i$ is a leaf or node $i$ is larger than both children. From the loop invariant, all the nodes other than node $i$ obey the max-heap property. For node $i$, if it is a leaf, then it obey the max-heap property trivally. If it is larger than both children, then it obeys the max-heap property. In both cases, the whole tree is a max-heap.                      
+  \end{itemize} 
+\end{proof}
+\section{Question 4.4}
+
+\subsection{Subquestion 1}
+\begin{proof} 
+  w.l.o.g., we assume that the number of nodes in the subtree whose root is the left child of the root is larger than the nodes in the subtree whose root is the right child of the root. 
+  We assume that the height of the tree is $h$. Then the possible index of nodes at layer $h$ in the left tree ranges from $2^{h - 1}$ to $2^{h - 1} + 2^{h - 2} + 1$. Then we consider two cases: 
+  \begin{itemize} 
+    \item If $n > 2^{h - 1} + 2^{h - 2} - 1$, then the left subtree is a complete binary tree, thus there are $k = 2^{h - 1} -1$ nodes. As $n$ ranges from $2^h - 1 - h$ to $2^h - 1$, then
+          \begin{align*}
+            \frac{k}{n} \leq \frac{2^{h - 1} - 1}{2^{h - 1} + 2^{h - 2} - 1} \leq \frac{2}{3}
+          \end{align*}
+          Thus, the left subtree has at most $\frac{2}{3}$ of the total nodes.
+    \item If $2^{h - 1} \leq n \leq 2^{h - 1} + 2^{h - 2} - 1$, then the left subtree is not a complete binary tree, thus there are at most $k = n - 2^h + 2^{h - 2}$ nodes. This is because the node in the left subtree can be calculated by the total nodes minus the root and the right subtree plus the nodes in layer $h - 1$ in the left subtree. Thus, we have:
+    \begin{align*} 
+      k = n - (2^{h -1} - 1) - 1 + p, p\in [1, 2^{h - 2}]
+    \end{align*} 
+    Then
+          \begin{align*}
+            \frac{k}{n} \leq \frac{n - 2^h + 2^{h - 2}}{n} \leq \frac{2}{3}
+          \end{align*}
+          Thus, the left subtree has at most $\frac{2}{3}$ of the total nodes.
+\end{itemize}
+
+Now we show that the inequation is correct. For the first case, we have: 
+\begin{align*} 
+  3(2^{h - 1} - 1) &\leq 2(2^{h - 1} + 2^{h - 2} - 1) \\
+  3 \cdot 2^{h - 1} - 3 &\leq 2^{h} + 2^{h - 1} - 2 \\
+  2 &\leq 3
+\end{align*}
+which is correct trivally as $h \geq 2$. When $h = 1$, there is no left child, thus there is no more than $\frac{2}{3}$ nodes in the left subtree.
+For the second case, we have:
+\begin{align*}
+  3(n - 2^h + 2^{h - 2}) &\leq 2n \\
+  n &\leq 3 \cdot 2^{h - 2} \\
+  n &\leq \frac{3}{4} \cdot 2^h = 2^h - 2^{h - 2}
+\end{align*}
+As, $n \in [2^{h - 1}, 2^{h - 1} + 2^{h - 2} - 1]$, thus it is equivalent to $2^{h} - 2^{h - 2} \geq 2^{h - 1} + 2^{h - 2} - 1 \Leftrightarrow 1\geq 0$, which is correct for $h \geq 2$. When $h = 1$, there is no left child, thus there is no more than $\frac{2}{3}$ nodes in the left subtree.
+In conclusion, the child of a n-node heap is the root of a subtree that has no more than $\frac{2}{3}n$ nodes.
+
+\end{proof}
+
+\subsection{Subquestion 2}
+According to the Master Theorem, we have:
+\begin{align*}
+  T(n) &\leq T(\frac{2}{3}n) + \Theta(1) \\
+       &= O(\log n)
+\end{align*}
+This is because by taking $a = 1, b = \frac{3}{2}, k = 0$, $n^{\log_b a} = n^0 = 1$, thus $f(n) = \Theta(1) = \Theta(n^{\log_b a})$. According to case 2 of the Master Theorem, we have $T(n) = O(\log n)$.
+
+
+\section{Question 4.5}
+
+\begin{algorithm}
+\caption{HeapSort(A)}
+\begin{algorithmic}[1]
+\State $BuildMaxHeap(A)$ \Comment{$\Omega(n)$}
+\For{$i \leftarrow A.length$ down to $2$} 
+    \State exchange $A[1]$ with $A[i]$ \Comment{$\Theta(1)$}
+    \State $A.heap\_size \leftarrow A.heap\_size - 1$ \Comment{$\Theta(1)$}
+    \State MAX-HEAPIFY(A, 1)
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+As the array is already sorted, then the BuildMaxHeap will put the $\lceil n/2\rceil$ smallest elements on the leaf. Then, in the following $n/2$ loops,
+we will have to exchange at least $\Omega(\log n)$ times, since the height of the heap will be $\log n$ or $\log n - 1$, which makes no difference when we use Omega-Notation. Thus, the total time will be:
+\begin{align*}
+  T(n) &\geq \Omega(n) + \lceil n/2\rceil \cdot \Omega(\log n) + \Theta(1)\\
+       &= \Omega(n \log n)
+\end{align*}
+Then we will prove that the BuildMaxHeap will put the $\lceil n/2\rceil$ smallest elements on the leaf when the array is already sorted.
+\begin{proof} 
+  Before BuildMaxHeap, all the elements on the leaf are the biggest elements, since the array is already sorted. We prove it by conradiction that there is no element that is bigger than 
+  $\lceil n/2\rceil$ elements in the array on the leaf. Suppose there is, according to the property of BuildMaxHeap, when the algorithm excutes MAX-HEAPIFY on the parent of the leaf, the
+  element will be pulled up from the leaf to the parent, which contradicts the assumption that the element is on the leaf after BuildMaxHeap. As MAX-HEAPIFY is called from index $n/2 - 1$ to index 1, thus
+  the element will not sink. Thus, all the elements on the leaf are the smallest $\lceil n/2\rceil$ elements.
+\end{proof}
+After this property is proved, the time complexity is proved as required.
+\end{document}

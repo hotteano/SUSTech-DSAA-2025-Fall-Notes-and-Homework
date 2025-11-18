@@ -1,0 +1,300 @@
+\documentclass[12pt,a4paper,UTF8]{ctexart}
+\usepackage[top=2cm, bottom=3cm, left=2.5cm, right=2.5cm]{geometry} % 页边距
+\usepackage{amsmath,amssymb}    % 数学公式
+\usepackage{graphicx}           % 图片插入
+\usepackage{booktabs}           % 专业表格
+     % 表格跨行
+\usepackage{listings}
+\usepackage{bussproofs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{hhline}     % 绘制自定义水平线
+\usepackage{array}      % 调整列格式
+\usepackage[colorlinks=true]{hyperref} % 超链接
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathpartir}
+\usepackage{amsthm}
+\usepackage{longtable}
+\usepackage{algorithm}
+\usetikzlibrary{positioning,calc,arrows.meta}
+\usepackage{algpseudocode}
+\usepackage{algorithmicx}
+\usepackage[english]{babel}
+\theoremstyle{plain}
+\newtheorem{theorem}{\indent Theorem}
+\newtheorem{lemma}[theorem]{\indent Lemma}
+\newtheorem{conjecture}[theorem]{\indent Conjecture}
+\newtheorem{note}[theorem]{\indent Notation}
+\newtheorem{proposition}[theorem]{\indent Proposition}
+\newtheorem{corollary}[theorem]{\indent 推论}
+\newtheorem{definition}{\indent Definition}
+\newtheorem{example}{\indent Example}
+\newtheorem{remark}{\indent Remark}
+\newenvironment{solution}{\begin{proof}[\indent\bf Solution]}{\end{proof}}
+\renewcommand{\proofname}{\indent\bf Proof}
+\lstset{
+ language=c++, % 设置语言
+ basicstyle=\ttfamily, % 设置字体族
+ breaklines=true, % 自动换行
+ keywordstyle=\bfseries\color{Aquamarine}, % 设置关键字为粗体，颜色为 NavyBlue
+ morekeywords={}, % 设置更多的关键字，用逗号分隔
+ emph={self}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置代码与边框的距离
+}
+
+
+
+\def\ctime{\bf{TIME}}
+\def\cspace{\bf{SPACE}}
+\def\ncone{\bf{NC^1}}
+\def\logsp{\bf{L}}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+
+\title{\bf{Lab4 Answers}}
+\author{Yanqiao Chen(12412115), SUSTech, Shenzhen\\
+        Instructor: Dr.Pietro S. Oliveto}
+
+\begin{document}
+\setlength{\arrayrulewidth}{0.4pt}
+\newcommand{\thickline}{\noalign{\hrule height 2pt}}
+
+\maketitle
+
+\section{Question 5.1}
+\textbf{Initial Array:}
+\[
+\begin{array}{|c|c|c|c|c|c|c|c|}
+\hline
+4 & 3 & 8 & 2 & 7 & 5 & 1 & 6 \\
+\hline
+\end{array}
+\]
+
+\subsection*{Call 1: QUICKSORT(A, 1, 8)}
+\textbf{Partition with pivot = 6 (last element):}
+
+\textbf{After partition:}
+\[
+\begin{array}{|c|c|c|c|c|c|c|c|}
+\hline
+4 & 3 & 2 & 5 & 1 & \mathbf{6} & 7 & 8 \\
+\hline
+\end{array}
+\]
+\[
+\underbrace{\quad 4 \quad 3 \quad 2 \quad 5 \quad 1 \quad}_{\leq 6} \quad \underbrace{\quad 7 \quad 8 \quad}_{> 6}
+\]
+Pivot 6 is now at position 6. \\
+Next calls: QUICKSORT(A, 1, 5) and QUICKSORT(A, 7, 8)
+
+\vspace{1em}
+
+\subsection*{Call 2: QUICKSORT(A, 1, 5)}
+\textbf{Subarray: [4, 3, 2, 5, 1], Partition with pivot = 1:}
+
+\textbf{After partition:}
+\[
+\begin{array}{|c|c|c|c|c|c|c|c|}
+\hline
+\mathbf{1} & 3 & 2 & 5 & 4 & 6 & 7 & 8 \\
+\hline
+\end{array}
+\]
+\[
+\underbrace{\quad 3 \quad 2 \quad 5 \quad 4 \quad}_{> 1}
+\]
+Pivot 1 is now at position 1. \\
+Next calls: QUICKSORT(A, 1, 0) [skip] and QUICKSORT(A, 2, 5)
+
+\vspace{1em}
+
+\subsection*{Call 3: QUICKSORT(A, 2, 5)}
+\textbf{Subarray: [3, 2, 5, 4], Partition with pivot = 4:}
+
+\textbf{After partition:}
+\[
+\begin{array}{|c|c|c|c|c|c|c|c|}
+\hline
+1 & 3 & 2 & \mathbf{4} & 5 & 6 & 7 & 8 \\
+\hline
+\end{array}
+\]
+\[
+\underbrace{\quad 3 \quad 2 \quad}_{\leq 4} \quad \underbrace{\quad 5 \quad}_{> 4}
+\]
+Pivot 4 is now at position 4. \\
+Next calls: QUICKSORT(A, 2, 3) and QUICKSORT(A, 5, 5) [size 1, done]
+
+\vspace{1em}
+
+\subsection*{Call 4: QUICKSORT(A, 2, 3)}
+\textbf{Subarray: [3, 2], Partition with pivot = 2:}
+
+\textbf{After partition:}
+\[
+\begin{array}{|c|c|c|c|c|c|c|c|}
+\hline
+1 & \mathbf{2} & 3 & 4 & 5 & 6 & 7 & 8 \\
+\hline
+\end{array}
+\]
+\[
+\underbrace{\quad 3 \quad}_{> 2}
+\]
+Pivot 2 is now at position 2. \\
+Next calls: QUICKSORT(A, 2, 1) [skip] and QUICKSORT(A, 3, 3) [size 1, done]
+
+\vspace{1em}
+
+\subsection*{Call 5: QUICKSORT(A, 7, 8)}
+\textbf{Subarray: [7, 8], Partition with pivot = 8:}
+
+\textbf{After partition:}
+\[
+\begin{array}{|c|c|c|c|c|c|c|c|}
+\hline
+1 & 2 & 3 & 4 & 5 & 6 & 7 & \mathbf{8} \\
+\hline
+\end{array}
+\]
+\[
+\underbrace{\quad 7 \quad}_{\leq 8}
+\]
+Pivot 8 is now at position 8. \\
+Next calls: QUICKSORT(A, 7, 7) [size 1, done] and QUICKSORT(A, 9, 8) [skip]
+
+\vspace{2em}
+
+\subsection*{Final Sorted Array:}
+\[
+\begin{array}{|c|c|c|c|c|c|c|c|}
+\hline
+1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+\hline
+\end{array}
+\]
+\section{Question 5.2} 
+We prove by induction that QuickSort is correct, provided that Partition is correct.We have the psuedocode here: 
+\begin{algorithm}
+\caption{QuickSort(A, p, r)}
+\begin{algorithmic}[1]
+\If{$p \geq r$}
+    \State \Return
+\EndIf
+\State $q \gets Partition(A, p, r)$
+\State QuickSort(A, p, q-1)
+\State QuickSort(A, q+1, r)
+\end{algorithmic}
+\end{algorithm}
+From the Partition we have already known that the pivot divide the array into two parts: the left part is less than or 
+equal to the pivot and the right part is greater than or equal to the pivot.
+
+\begin{proof} 
+We use the following induction hypothesis: After the execution of QuickSort(A, p, r), the subarray A[p..r] is sorted.
+\begin{enumerate}
+\item For the base case, we consider that the quicksort only sorts an array of length 1 (if the interval has negative length or or zero length, the algorithm returns ).In this case, the array is sorted trivially. Now we combine the two base case with a pivot. From the partition, we know that the pivot is bigger than the left part and smaller than the right part. So, the subarray is sorted.
+\item We assume that the induction hypothesis holds for two subarrays A[k..q-1] and A[q+1..j] with the pivot A[q]. Then as A[k..q-1] is sorted and A[q+1..j] is sorted, we only need to check the value on the left and right of the pivot. Since the pivot is greater than or equal to all elements in A[k..q-1] and less than or equal to all elements in A[q+1..j], then A[q] is bigger than the value on the left and smaller than the value on the right, that is, $ A[q - 1]\leq A[q] \leq A[q + 1]$. Thus, we have $A[k]\leq A[k + 1]\cdots \leq A[q - 1]\leq A[q]\leq A[q + 1]\cdots \leq A[j]$. 
+      Thus, the subarray A[k..j] is sorted.
+\item By the induction hypothesis, we have that the array A[p..r] is sorted after the execution of QuickSort(A, p, r).
+\end{enumerate}
+\end{proof}
+
+
+\section{Question 5.3}
+It will be $\Theta(n^2)$. We may show it by induction.
+\begin{proof}
+    Suppose that the array contains n elements. w.l.o.g, we assume that they are numbers from 1 to n. As a base case, we choose the smallest element, say, 1, as the pivot. Then, 
+    as the algorithm declares, we will put all the elements into the right part of the array, an we put 1 on the left. This takes $n$ times to compare. Then we switch the largest element with the smallest, and continue the  
+    sort from 2 to n. This time, we choose the largest element, say, n, as the pivot. This time, we compare elements from n - 1 to 2, and put everything in their original place. And now, we 
+    shrink the whole problem into a smaller one, that is, sorting from 2 to n - 1 with descending order, which makes no difference from the former one. The two operation takes $n + n - 1 = \Theta(n)$ times. For$n = 1$, the array is sorted, thus we only consider $n\geq 2$.Now, we can write out the induction equation: 
+    \begin{align*} 
+        T(n) = T(n - 2) + \Theta(n)
+    \end{align*}
+    If n is even, we have 
+    \begin{align*} 
+        T(n) &= T(n) - T(n-2) + T(n-2) - T(n-4) + \cdots + T(2) - T(0) + T(0)& \\
+        &= \frac{n}{2}\times \Theta(n) &\\
+        &= \Theta(n^2)&
+    \end{align*}
+    If n is odd, we have
+    \begin{align*}
+        T(n) &= T(n) - T(n-2) + T(n-2) - T(n-4) + \cdots + T(3) - T(1) + T(1) \\
+        &= \frac{n}{2}\times \Theta(n) \\
+        &= \Theta(n^2)
+    \end{align*}
+    Thus, we have $T(n) = \Theta(n^2)$.
+\end{proof}
+
+\section{Question 5.4}
+\subsection{The partition} 
+In the partition, the pivot is equal to all the elements in the array. So, we will put all the elements on the left part of the array. And we will return the last index of the part that we are now sorting, say, for QuickSort(A, l, r), we return r as pivot, denoted as q.
+\subsection{The asymptotic runtime} 
+The asymptotic runtime is $\Theta(n^2)$. We may show it by induction. From the former analysis, we reduce the array with length n to an array with length n - 1, which also contains the same $n - 1$ elements. So, we have the induction equation:
+\begin{align*}
+    T(n) = T(n - 1) + \Theta(n)
+\end{align*}
+Because
+\begin{align*}
+    T(n) &= T(n) - T(n-1) + T(n-1) - T(n-2) + \cdots + T(2) - T(1) + T(1) \\
+    &= n\times \Theta(n)
+\end{align*}
+This directly leads to $T(n) = \Theta(n^2)$.
+
+
+\section{Question 5.5} 
+We use the following C++ code to implement the partition and QuickSort algorithm:
+\begin{lstlisting}[language=c++] 
+pair<int, int> partition(int a[], int low, int high) {
+    int pivot = a[high];
+    int i = low, j = low, k = high - 1;
+    while (j <= k) {
+        if (a[j] < pivot) {
+            swap(a[i], a[j]);
+            i++;
+            j++;
+        } else if (a[j] > pivot) {
+            swap(a[j], a[k]);
+            k--;
+        } else {
+            j++;
+        }
+    }
+    k++;
+    swap(a[high], a[k]);
+
+    return {i, k};
+}
+\end{lstlisting}
+
+Obviously, the partition function runs in $\Theta(n)$ time. Because $j$ runs from 1 to $k$, where $k \leq n$, leading to less than $n$ loops, which means that the time is $O(n)$. Obviously, k and j will move at least $n$ steps to meet, so the 
+steps will not be less than $n$. Thus, the asymptotic runtime is $\Theta(n)$.
+
+\begin{lstlisting}[language=c++]
+void quick_sort(int a[], int low, int high) {
+    if (low < high) {
+        auto [p1, p2] = partition(a, low, high);
+        quick_sort(a, low, p1 - 1);
+        quick_sort(a, p2 + 1, high);
+    }
+}
+\end{lstlisting}
+We can write the induction equation as follows: 
+\begin{align*} 
+    T(n) = T(0) + T(0) + \Theta(n) = \Theta(n) 
+\end{align*} 
+Because all the elements are equal, the partition will always return the first and last index of the array. Thus, we reduce the problem size to 0 every time. So, we have $T(0) = 0$. Thus, we have $T(n) = \Theta(n)$.
+\section{Question 5.6}
+The code has been submitted to the Online Judge and passed all the test cases.
+
+
+\end{document}

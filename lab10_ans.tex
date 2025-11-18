@@ -1,0 +1,389 @@
+\documentclass[12pt,a4paper,UTF8]{ctexart}
+\usepackage[top=2cm, bottom=3cm, left=2.5cm, right=2.5cm]{geometry} % 页边距
+\usepackage{amsmath,amssymb}    % 数学公式
+\usepackage{graphicx}           % 图片插入
+\usepackage{booktabs}           % 专业表格
+\usepackage{listings}
+\usepackage{bussproofs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{hhline}     % 绘制自定义水平线
+\usepackage{array}      % 调整列格式
+\usepackage[colorlinks=true]{hyperref} % 超链接
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{forest}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathpartir}
+\usepackage{amsthm}
+\usepackage{longtable}
+\usepackage{algorithm}
+\usetikzlibrary{matrix, positioning}
+\usetikzlibrary{positioning,calc,arrows.meta}
+\usepackage{algpseudocode}
+\usepackage[english]{babel}
+\theoremstyle{plain}
+\newtheorem{theorem}{\indent Theorem}
+\newtheorem{lemma}[theorem]{\indent Lemma}
+\newtheorem{conjecture}[theorem]{\indent Conjecture}
+\newtheorem{note}[theorem]{\indent Notation}
+\newtheorem{proposition}[theorem]{\indent Proposition}
+\newtheorem{corollary}[theorem]{\indent 推论}
+\newtheorem{definition}{\indent Definition}
+\newtheorem{example}{\indent Example}
+\newtheorem{remark}{\indent Remark}
+\newenvironment{solution}{\begin{proof}[\indent\bf Solution]}{\end{proof}}
+\renewcommand{\proofname}{\indent\bf Proof}
+\lstset{
+ language=c++, % 设置语言
+ basicstyle=\ttfamily, % 设置字体族
+ breaklines=true, % 自动换行
+ keywordstyle=\bfseries\color{Aquamarine}, % 设置关键字为粗体，颜色为 NavyBlue
+ morekeywords={}, % 设置更多的关键字，用逗号分隔
+ emph={self}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置代码与边框的距离
+}
+
+
+
+\def\ctime{\bf{TIME}}
+\def\cspace{\bf{SPACE}}
+\def\ncone{\bf{NC^1}}
+\def\logsp{\bf{L}}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\Ex}[1]{\mathbb E\left[#1\right]}
+
+\title{\bf{Lab10 Answers}}
+\author{Yanqiao Chen(12412115), SUSTech, Shenzhen\\
+        Instructor: Dr.Pietro S. Oliveto}
+
+\begin{document}
+\setlength{\arrayrulewidth}{0.4pt}
+\newcommand{\thickline}{\noalign{\hrule height 2pt}}
+
+\maketitle
+
+\section{Question 10.1}
+
+\paragraph{1}
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={rectangle, draw, minimum size=0.8cm}
+]
+\node{[8] balance:0};
+
+\end{tikzpicture}
+\end{center}
+
+\paragraph{2}
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={rectangle, draw, minimum size=0.8cm}
+]
+\node{[8] balance:1}
+child[left]{
+    node{[2] balance:0}
+};
+
+\end{tikzpicture}
+\end{center}
+
+\paragraph{3 R(8)}
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={rectangle, draw, minimum size=0.8cm}
+]
+\node{[8] balance:2}
+child[left]{
+    node{[2] balance:1}
+    child[left]{
+        node{[1] balance:0}
+    }
+};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={rectangle, draw, minimum size=0.8cm}
+]
+\node{[2] balance:0}
+child[left]{
+    node{[1] balance:0}
+}
+child[right]{
+    node{[8] balance:0}
+};
+
+\end{tikzpicture}
+\end{center}
+
+\paragraph{4}
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={rectangle, draw, minimum size=0.8cm}
+]
+\node{[2] balance:-1}
+child[left]{
+    node{[1] balance:0}
+}
+child[right]{
+    node{[8] balance:1}
+    child[left]{
+        node{[3] balance:0}
+    }
+};
+
+\end{tikzpicture}
+\end{center}
+
+\paragraph{5 L(3)、R(8)}
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={rectangle, draw, minimum size=0.8cm}
+]
+\node{[2] balance:-2}
+child[left]{
+    node{[1] balance:0}
+}
+child[right]{
+    node{[8] balance:2}
+    child[left]{
+        node{[3] balance:-1}
+        child[right]{
+            node{[6] balance:0}
+        }
+    }
+};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={rectangle, draw, minimum size=0.8cm}
+]
+\node{[2] balance:-2}
+child[left]{
+    node{[1] balance:0}
+}
+child[right]{
+    node{[8] balance:2}
+    child[left]{
+        node{[6] balance:1}
+        child[left]{
+            node{[3] balance:0}
+        }
+    }
+};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={rectangle, draw, minimum size=0.8cm}
+]
+\node{[2] balance:-1}
+child[left]{
+    node{[1] balance:0}
+}
+child[right]{
+    node{[6] balance:0}
+    child[left]{
+        node{[3] balance:0}
+    }
+    child[right]{
+        node{[8] balance:0}
+    }
+};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{6 L(2)} 
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={rectangle, draw, minimum size=0.8cm}
+]
+\node{[2] balance:-2}
+child[left]{
+    node{[1] balance:0}
+}
+child[right]{
+    node{[6] balance:-1}
+    child[left]{
+        node{[3] balance:0}
+    }
+    child[right]{
+        node{[8] balance:-1}
+        child[right]{
+            node{[10] balance:0}
+        }
+    }
+};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={rectangle, draw, minimum size=0.8cm}
+]
+\node{[6] balance:0}
+child[left]{
+    node{[2] balance:0}
+    child[left]{
+        node{[1] balance:0}
+    }
+    child[right]{
+        node{[3] balance:0}
+    }
+}
+child[right]{
+    node{[8] balance:-1}
+    child[right]{
+        node{[10] balance:0}
+    }
+};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{7 R(10)、L(8)}
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={rectangle, draw, minimum size=0.8cm}
+]
+\node{[6] balance:-1}
+child[left]{
+    node{[2] balance:0}
+    child[left]{
+        node{[1] balance:0}
+    }
+    child[right]{
+        node{[3] balance:0}
+    }
+}
+child[right]{
+    node{[8] balance:-2}
+    child[right]{
+        node{[10] balance:1}
+        child[left]{
+            node{[9] balance:0}
+        }
+    }
+};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={rectangle, draw, minimum size=0.8cm}
+]
+\node{[6] balance:-1}
+child[left]{
+    node{[2] balance:0}
+    child[left]{
+        node{[1] balance:0}
+    }
+    child[right]{
+        node{[3] balance:0}
+    }
+}
+child[right]{
+    node{[8] balance:-2}
+    child[right]{
+        node{[9] balance:-1}
+        child[right]{
+            node{[10] balance:0}
+        }
+    }
+};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=5cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={rectangle, draw, minimum size=0.8cm}
+]
+\node{[6] balance:0}
+child[left]{
+    node{[2] balance:0}
+    child[left]{
+        node{[1] balance:0}
+    }
+    child[right]{
+        node{[3] balance:0}
+    }
+}
+child[right]{
+    node{[9] balance:0}
+    child[left]{
+        node{[8] balance:0}
+    }
+    child[right]{
+        node{[10] balance:0}
+    }
+};
+\end{tikzpicture}
+\end{center}
+
+\section{10.2}
+
+For any avl tree of height $h$, the minimum node situation is composed by two AVL subtree with one in height $h-1$ and one in height $h-2$, whose nodes are the smallest in height $h-1$ and $h-2$. It's trival that 
+$$
+Node(h) = Node(h-1) + Node(h-2) + 1, h \geq 2
+$$
+Where $Node(0) = 1, Node(1) = 2$. Thus 
+$
+Node(2) = 4, Node(3) = 2 + 4 + 1 = 7, Node(4) = 4 + 7 + 1 = 12,
+Node(5) = 20, Node(6) = 33, Node(7) = 54, Node(8) = 88, Node(9) = 143
+$.
+Finally we have: 
+$$
+Node(10) = 232.
+$$
+Thus the AVL tree have at least $232$ nodes.
+
+\section{Question 10.3}
+The code have been submitted on the Online Judge.
+
+
+\end{document}

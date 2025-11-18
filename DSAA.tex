@@ -1,0 +1,746 @@
+\documentclass[12pt,a4paper,UTF8]{ctexbook}
+\usepackage[top=2cm, bottom=3cm, left=2.5cm, right=2.5cm]{geometry} % 页边距
+\usepackage{amsmath,amssymb}    % 数学公式
+\usepackage{graphicx}           % 图片插入
+\usepackage{booktabs}           % 专业表格
+\usepackage{multirow}            % 表格跨行
+\usepackage{listings}
+\usepackage{bussproofs}
+\usepackage{tikz}
+\usepackage{multirow}   % 合并行
+\usepackage{hhline}     % 绘制自定义水平线
+\usepackage{array}      % 调整列格式
+\usepackage[colorlinks=true]{hyperref} % 超链接
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathpartir}
+\usepackage{amsthm}
+\usepackage{longtable}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{algorithm2e}
+\theoremstyle{plain}
+\newtheorem{theorem}{\indent Theorem}[chapter]
+\newtheorem{lemma}[theorem]{\indent Lemma}
+\newtheorem{conjecture}[theorem]{\indent Conjecture}
+\newtheorem{note}[theorem]{\indent Notation}
+\newtheorem{proposition}[theorem]{\indent Proposition}
+\newtheorem{corollary}[theorem]{\indent 推论}
+\newtheorem{definition}{\indent Definition}[chapter]
+\newtheorem{example}{\indent Example}[chapter]
+\newtheorem{remark}{\indent Remark}[chapter]
+\newenvironment{solution}{\begin{proof}[\indent\bf Solution]}{\end{proof}}
+\renewcommand{\proofname}{\indent\bf Proof}
+\lstset{
+ language=c++, % 设置语言
+ basicstyle=\ttfamily, % 设置字体族
+ breaklines=true, % 自动换行
+ keywordstyle=\bfseries\color{Aquamarine}, % 设置关键字为粗体，颜色为 NavyBlue
+ morekeywords={}, % 设置更多的关键字，用逗号分隔
+ emph={self}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置代码与边框的距离
+}
+\def\ctime{\bf{TIME}}
+\def\cspace{\bf{SPACE}}
+\def\ncone{\bf{NC^1}}
+\def\logsp{\bf{L}}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\Ex}[1]{\mathbb E\left[#1\right]}
+\newcommand{\Pro}[1]{\mathrm{Pr}\left[#1\right]}
+
+\title{\bf{Data Structure and Algorithms Analysis}}
+\author{Yanqiao Chen, SUSTech, Shenzhen\\
+        Instructor: Pietro S. Oliveto}
+
+\begin{document}
+\setlength{\arrayrulewidth}{0.4pt}
+\newcommand{\thickline}{\noalign{\hrule height 2pt}}
+
+\maketitle
+\tableofcontents
+
+\chapter{引论} 
+\section{Computation Model}
+\subsection{RAM}
+下面所讨论的所有算法，都使用的是Random-Access Machine（随机访问机），这表明，所有的命令顺序执行，并且
+任意的储存的随机访问（通过下标）都可以在常数时间实现。任意基元操作在相同时间内执行。
+\subsection{伪代码（Pseudocode）}
+在描述算法的过程中，我们不会考虑实现细节和任何其它关于机器本身的实现。我们所描述的主要是
+算法的运行过程，我们会使用许多宏，而忽略其实现细节。
+
+  
+\section{循环不变式（Loop Invariant）: Proof of Correctness}
+
+
+我们使用循环不变量来证明算法的正确性：
+\subsection{循环不变式的结构}
+\begin{definition} 
+  循环不变式是算法运行过程中始终为真的陈述性语句。
+\end{definition} 
+循环不变式证明算法正确性分为三个部分：
+\begin{itemize} 
+  \item 初始化（Initialization）：算法初始化的时候，它输出正确的结果或处于正确状态；
+  \item 保持（Maintenance）：算法在每一次循环的过程中，它输出正确的结果或处于正确状态；
+  \item 终止（Termination）：算法在结束的时候，输出正确的结果；
+\end{itemize} 
+
+\subsection{如何书写标准的循环不变式} 
+首先，第一步我们需要验证我们算法能够正确的进行第一步计算。其次，我们假设前一步是正确的，我们
+说明循环中的每一步中，我们都能够将我们处理的对象向正确的方向改进，或者，我们能够证明我们的计算结果
+确实是算法目标要求的——这里，我们需要进行数学证明，尤其是使用不等式进行说明。最后，我们需要说明，
+我们的输出的确是符合题意的，我们可以通过反证法进行说明。形式上来说，我们要写出：
+\begin{itemize} 
+  \item 分析首个元素；
+  \item 分析某一个循环中持续为真的判断，并且每一步都有进展；
+  \item 分析算法结束后的结果是否符合要求；
+\end{itemize}
+
+\section{渐进复杂度（Asymptotic Complexity）} 
+\subsection{Big O Notation} 
+为了衡量算法的复杂度（时间、空间），我们使用Big O Notation记录算法的
+复杂度。接下来我们介绍这些符号：
+\begin{definition} 
+   我们定义如下的复杂度记号，不妨设算法在$f(n)$停机（其中n为输入长度），存在$n_0$，对于$n \geq n_0$的所有$n$：
+   \begin{itemize} 
+    \item $O(n)$:若$f(n)\leq Cg(n)$总是成立，则$O(f(n)) = g(n)$；
+    \item $o(n)$:若$f(n) < Cg(n)$总是成立，则$o(f(n)) = g(n)$；
+    \item $\Omega(n)$:若$f(n) \geq Cg(n)$总是成立，则$o(f(n)) = g(n)$；
+    \item $\omega(n)$:若$f(n) > Cg(n)$总是成立，则$o(f(n)) = g(n)$；
+    \item $\Theta(n)$:若对于$0 < C_1 \leq C_2$，$C_1 g(n)\leq f(n)\leq C_2g(n)$总是成立，则$\Theta(n) = g(n)$
+   \end{itemize}
+\end{definition}
+需要注意的是，前面的系数必须是正数，否则取零时，上述定义是平凡的。寻找这个系数有很多方法，通常，我们只需要解不等式：
+\begin{align*} 
+  C_1 \frac{g(n)}{f(n)}\leq 1 \leq C_2\frac{g(n)}{f(n)}
+\end{align*} 
+渐进复杂度记号的运算：
+\begin{itemize} 
+  \item 忽略低阶项：$\Theta(f(n)) + \Theta(g(n)) = \Theta(\max(f(n), g(n)))$；
+  \item 最高项相乘：$\Theta(f(n)) \cdot \Theta(g(n)) = \Theta(f(n)\cdot g(n))$；
+\end{itemize}
+
+
+\begin{note} 
+  以下的记号提醒是有益的：
+  \begin{align*} 
+    n = O(n^2) \Leftrightarrow n\in O(n^2)
+  \end{align*} 
+  但是如下的记号是不符合规范的：
+  \begin{align*} 
+    O(n^2) = n 
+  \end{align*}
+  需要在书写的时候注意。 
+\end{note}
+
+\subsection{平均复杂度} 
+算法在平均情况下的停机时间，称为平均复杂度。衡量平均情况比较困难，通常，我们使用某些步骤的平均情况
+来衡量算法的平均情况。
+\paragraph{}例如，插入排序的平均情况，可以使用比较步骤的平均次数衡量，平均下，我们会对数组进行$\frac{i}{2}$次比较，因此我们的平均复杂度只是
+乘以了一个常数因子，复杂度阶不变。
+\subsection{分析算法的渐进复杂度} 
+首先，我们写下来可以确定的指令的执行次数。然后，对于那些我们无法确认的时间常数，我们使用符号
+表示，然后我们对最坏情况进行分析，然后我们就得到了算法的渐进复杂度。
+\paragraph{}但是，我们对于递归算法，我们无法使用类似的方法进行。此时，我们通常会使用递归式进行分析：
+\begin{definition}[递归式] 
+  形如
+  \begin{align*} 
+    T(n) = aT(n/b) + C
+  \end{align*} 
+  称为递归式，我们可以通过以上的式子分析分治递归算法的复杂度。我们在下一节会详细介绍。
+\end{definition}
+不过，上述的递归式仅仅是一个简单的形式，一些复杂的算法不能通过如上的递归式进行分析，如并查集的分析，
+我们需要使用反阿克曼函数这种双递归函数进行分析。
+\paragraph{}当然，对于最坏情况的分析不能够体现出算法的平均属性，通常，我们会使用摊还分析对于算法
+进行进一步的分析，并且得出算法的平均复杂度。这种分析思想对于一些数据结构非常有效，我们通常使用以下
+的分析思想进行：
+\begin{itemize} 
+  \item 朴素平均；
+  \item 折算法；
+  \item 势能法；对于一个数据结构，我们定义时刻$n$的势能$\Phi_n$。每一次操作的实际代价，等于操作的代价
+        加上数据结构变化的势能变化，也就是$\bar{c}_n = c_n + \Phi_{n} - \Phi_{n-1}$。
+\end{itemize} 
+
+\section{分治}
+
+\subsection{证明分治算法的正确性} 
+
+我们可以使用不变式进行证明：仍然是初始化、维持、终止的形式，但是在每一次递归时，我们假设递归的子问题保持不变式，然后我们证明本层中 
+不变式不会发生改变，最终我们就得到了结果。这实际上是归纳的证明思路。因此，我们的证明思路分为：循环不变式和递归不变式。我们可以证明，
+这两个不变式本质上是相同的，因为递归显然可以由循环重写。
+
+\subsection{分治算法的效率分析} 
+
+如上，我们使用了递归法求解问题。但是，我们仍然需要分析时间复杂度。这里，我们引入主定理（Master Theorem，或者说，主成分定理）。
+\begin{theorem}
+    Let $a \geq 1$ and $b > 1$ be constants, let $f(n)$ be a function, and let $T(n)$ be defined on the nonnegative integers by the recurrence
+    \begin{align*}
+        T(n) = aT(n/b) + f(n)
+    \end{align*}
+    where we interpret $n/b$ as either $\floor{n/b}$ or $\lceil n/b \rceil$. Then $T(n)$ has the following asymptotic bounds:
+    \begin{itemize}
+        \item If there exists a constant $\epsilon > 0$ such that $f(n) = O(n^{\log_b a - \epsilon})$, then $T(n) = \Theta(n^{\log_b a})$.
+        \item If $f(n) = \Theta(n^{\log_b a} \log^k n)$ for some $k \geq 0$, then $T(n) = \Theta(n^{\log_b a} \log^{k + 1} n)$.
+        \item If there exists a constant $\epsilon > 0$ such that $f(n) = \Omega(n^{\log_b a + \epsilon})$, and if $af(n/b) \leq cf(n)$ for some constant $c < 1$ and all sufficiently large $n$, then $T(n) = \Theta(f(n))$.
+    \end{itemize}
+\end{theorem}
+\begin{remark}
+  本定理陈述的实际上是说，递归式中的哪一个成分占主导地位。到底是每一层的递归占据了主要的时间，还是常数项占据了主要的成分。首先，我们计算 
+  watershed function：$n^{\log_b a}$，然后与尾项$f(n)$比较，根据主定理的三个情况考虑使用哪一条。
+\end{remark}
+
+\chapter{排序（Sorting）}
+\section{$O(n^2)$系列排序}
+\begin{algorithm}[H]
+\caption{冒泡排序}\label{alg:[Bubble Sort]}
+\textbf{Input:} $a[n]$ \\
+\textbf{Aim:} Sort $a[n]$ \\
+
+\BlankLine
+\For{i from 1 to n}{
+  \For{j from 1 to n}{
+    if(a[i] > a[j]) swap(a[i], a[j])
+  }
+}
+
+\textbf{Output:} $a[n]$
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{插入排序}\label{alg:[Insertion Sort]}
+\textbf{Input:} $a[n]$ \\
+\textbf{Aim:} Sort $a[n]$ \\
+
+\BlankLine
+\For{j from 2 to n}{
+  key = a[j]\\
+  i = j - 1\\
+  \While{i > 0 and a[i] > key}{
+      a[i + 1] = a[i]\\
+      i = i - 1\\
+  }
+  a[i + 1] = key\\
+}
+
+\textbf{Output:} $a[n]$
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{选择排序}\label{alg:[Selection Sort]}
+\textbf{Input:} $a[n]$ \\
+\textbf{Aim:} Sort $a[n]$ \\
+
+\BlankLine
+\For{i from 1 to n}{
+  k = index-of-min(i, n)\\
+  swap(a[i], a[k])\\
+}
+
+\textbf{Output:} $a[n]$
+\end{algorithm}
+
+\section{$O(n\log n)$系列排序}
+
+\subsection{归并排序}
+
+\begin{algorithm}[H]
+\caption{归并排序}\label{alg:[Merge Sort]}
+\textbf{Input:} $a[n], p, q$ \\
+\textbf{Aim:} Sort $a[n]$ \\
+
+\BlankLine
+\If{$q \geq p$}{
+  return;
+}
+mid = $\frac{p + q}{2}$ \\
+Merge-Sort(a, p, mid)\\
+Merge-Sort(a, mid + 1, q)\\ 
+
+let tmp[p - q + 1]\\
+k = 0, i = p, j = mid + 1\\
+\While{$i \leq mid $ and $j \leq q$}{
+  \If{a[i] $\leq$ a[j]}{
+    tmp[k] = a[i]\\
+    k = k + 1\\
+    i = i + 1\\
+  }
+  \Else{
+    tmp[k] = a[j]\\
+    k = k + 1\\
+    j = j + 1\\
+  }
+
+  \While{i $\leq$ mid}{
+    tmp[k] = a[i]\\
+    k = k + 1\\
+    i = i + 1\\
+  }
+
+  \While{j $\leq$ mid}{
+    tmp[k] = a[j]\\
+    k = k + 1\\
+    j = j + 1\\
+  }
+
+  \For{i from p to r and j from 0 to p - q + 1}{
+    a[i] = tmp[j]\\
+  }
+}
+
+
+\textbf{Output:} $a[n]$
+\end{algorithm}
+但是，实际上，我们可以优化其空间复杂度。我们使用模运算和整除运算来在一个位置上储存两个数。我们考虑，如何在一个位置上同时储存$a_i$和$a_j$两个数呢， 
+只使用额外常数空间？我们考虑：
+
+\begin{align*} 
+  m = \max(a_i, a_j) + 1\\ 
+  a_k = a_i + a_j \cdot m\\
+\end{align*} 
+于是，我们有
+\begin{align*} 
+  a_i = a_k \% m\\
+  a_j = a_k / m
+\end{align*} 
+对于整个数组，我们让$m = \max(a[n])$, 从而实现了通过公共密钥储存。
+
+
+\subsection{快速排序} 
+\begin{algorithm}[H]
+\caption{快速排序}\label{alg:[Quick Sort]}
+\textbf{Input:} $a[n], p, q$ \\
+\textbf{Aim:} Sort $a[n]$ \\
+
+\BlankLine
+\If{$p < q$}{
+  pivot = A[q] \\
+  i = p \\
+  \For{j from p to q - 1}{
+    \If{a[j] $\leq$ pivot}{
+      swap(a[i], a[j])\\
+      i = i + 1\\
+    }
+  }
+  Quick-Sort(a, p, i - 1)\\
+  Quick-Sort(a, i, q)\\
+}
+
+\textbf{Output:} $a[n]$
+\end{algorithm}
+
+快速排序通常取最右侧的元素为pivot，然后将区间内的元素分成大于pivot和小于pivot的两部分，然后
+在两个子区间上递归执行排序。该排序的最坏时间复杂度为$O(n^2)$，但是该算法在平均情况下表现较好，
+因此常用于工程中的各类排序任务。但是，工程上通常会对快速排序进行优化，因此衍生了大量快速排序相关
+的优化排序。
+\paragraph{}快速排序的最坏情况是显然的：我们只需要给它一个已经排好序的数组，显然，每一次我们选取最后一个元素的时候，
+剩下的元素都小于它，于是我们相当于将所有的元素与最大的元素比较了一次，然后将它排除出去。我们就会发现，这个算法变成了
+选择排序，它的复杂度显然是$O(n^2)$。
+
+\paragraph{}但是，这并不会浇灭我们使用快速排序的热情。相反，我们证明它在平均情况下的复杂度。这一问题是比较复杂的， 
+这是因为，我们无法确定pivot选取对于算法整体的影响，我们也就无法确定每一次分治到底是不是对于问题的一个分解。因此，
+我们假定输入的数组是均匀分布的，不失一般性，我们假设需要排序的数组恰好是1-n的数（其它的数可以等价映射到这里，我们只需要一个序）。
+我们取平均情况，假设最后一个数可能是1-n中的任何一个数，设之为q，那么有：
+\begin{proof}
+  我们直接列出时间递归式：
+  \begin{align*} 
+    T(n) & = \frac{1}{n}\big[\sum_{q= 1}^n ((T(n - q) + T(q - 1) + \Theta(n))\big] &\\
+         & = \frac{1}{n}\big[ \sum_{k = 0}^{n-1} 2T(k)\big] + \Theta(n) &
+  \end{align*}
+  我们用归纳法证明以下的结论： 
+  \begin{align*} 
+     T(n)\leq cn\log n
+  \end{align*}
+  对$n = 2$，显然成立，我们只需要假设对于$n = p$成立，我们验证$n =p +1$的情况：
+  \begin{align*} 
+    T(p + 1) & = \frac{1}{p + 1}\big[ \sum_{k = 0}^{p} 2T(k)\big] + \Theta(p + 1) &\\
+           & \leq \frac{1}{p + 1}\big[ \sum_{k = 0}^{p} 2ck\log k\big] + \Theta(p + 1) &\\
+           & \leq \frac{2c}{p + 1}\big[ \int_1^p x\log x dx\big] + \Theta(p + 1) &\\
+           & = \frac{2c}{p + 1}\big[ \frac{x^2\log x}{2} - \frac{x^2}{4}\big|_1^p\big] + \Theta(p + 1) &\\
+           & = \frac{2c}{p + 1}\big[ \frac{p^2\log p}{2} - \frac{p^2}{4} + \frac{1}{4}\big] + \Theta(p + 1) &\\
+           & = cp\log p - \frac{cp}{2} + \frac{c}{2(p + 1)} + \Theta(p + 1) &\\
+           & = cp\log p - \frac{cp}{2} + O(p) &\\
+           & = cp\log p &\\
+           & = c(p + 1)\log (p + 1) - c(p + 1)\log(1 + \frac{1}{p}) - \frac{cp}{2} + O(p) &\\
+           & = c(p + 1)\log (p + 1) - c - \frac{cp}{2} + O(p) &\\
+           & = c(p + 1)\log (p + 1) - O(p) &\\
+           & \leq c(p + 1)\log (p + 1) &\\
+  \end{align*} 
+  因此，归纳成立，我们得证，快速排序的平均时间复杂度为$O(n\log n)$。这就是说，尽管我们可能遇到最坏情况，但是我们在大多数情况下（随机多次执行平均）的复杂度仍然是
+  $O(n\log n)$。同时，我们是原地排序，因此空间复杂度为$O(1)$，优于归并排序。
+\end{proof} 
+\begin{remark}
+递归中，数的绝对大小可以被映射到$[1, l]$，其中$l$为数组长度，因此数的绝对大小无关紧要。
+\end{remark}
+
+
+
+\subsection{堆排序}
+\begin{algorithm}[H]
+\caption{堆排序}\label{alg:[Heap Sort]}
+\textbf{Input:} $a[n]$ \\
+\textbf{Aim:} Sort $a[n]$ \\
+\BlankLine
+Make-Heap(a, n)\\
+\For{i from n to 2}{
+  swap(a[1], a[i])\\
+  Heapify(a, 1, i - 1)\\
+}
+\textbf{Output:} $a[n]$
+\end{algorithm}
+\begin{algorithm}[H]
+\caption{堆化}\label{alg:[Heapify]}
+\textbf{Input:} $a[n], i, n$ \\
+\textbf{Aim:} Heapify $a[n]$ at index $i$ \\
+\BlankLine
+left = 2 * i\\
+right = 2 * i + 1\\
+largest = i\\
+\If{left $\leq$ n and a[left] > a[largest]}{
+  largest = left\\
+}
+\If{right $\leq$ n and a[right] > a[largest]}{
+  largest = right\\
+}
+\If{largest $\neq$ i}{
+  swap(a[i], a[largest])\\
+  Heapify(a, largest, n)\\
+}
+\textbf{Output:} $a[n]$
+\end{algorithm}
+\begin{algorithm}[H]
+\caption{建堆}\label{alg:[Make Heap]}
+\textbf{Input:} $a[n]$ \\
+\textbf{Aim:} Build a max heap from $a[n]$ \\
+
+\BlankLine
+\For{i from n/2 to 1}{
+  Heapify(a, i, n)\\
+}
+
+\textbf{Output:} $a[n]$
+\end{algorithm}
+堆排序的时间复杂度为$O(n\log n)$，空间复杂度为$O(1)$。堆排序的核心思想是使用二叉堆来实现排序。我们首先将数组构建成一个最大堆，然后将最大堆的根节点（最大元素）与最后一个元素交换位置，并将剩余的元素重新构建成最大堆。重复这个过程，直到所有元素都被排序。
+直观上，建堆的复杂度看起来是$O(n\log n)$，但是，我们通过分析实际上可以得到，其复杂度为$O(n)$。我们同样可以证明，左子树的结点不超过$\frac{2}{3}n$，其中$n$为树的总结点数。
+
+\section{$O(n)$系列排序：不基于比较的排序}
+
+\subsection{计数排序}
+计数排序的思路是统计小于$x$的所有数的出现次数，然后通过这些信息来确定$x$在排序后的位置。计数排序适用于整数排序，且整数的范围不大于输入数组的长度。
+\begin{algorithm}[H]
+\caption{计数排序}\label{alg:[Counting Sort]}
+\textbf{Input:} $a[n]$ \\
+\textbf{Aim:} Sort $a[n]$ \\
+\BlankLine
+max = Find-Max(a, n)\\
+min = Find-Min(a, n)\\
+range = max - min + 1\\
+Create an array count[range] initialized to 0\\
+\For{i from 1 to n}{
+  count[a[i] - min] = count[a[i] - min] + 1\\
+}
+\For{i from 1 to range}{
+  count[i] += count[i - 1]\\
+}
+\For{i from n down to 1}{
+  output[count[a[i] - min]] = a[i]\\
+  count[a[i] - min] = count[a[i] - min] - 1\\
+}
+\textbf{Output:} $output[n]$
+\end{algorithm}
+上面算法的时间复杂度是$$O(n + k)$$，其中$n$为数组长度，$k$为数字的范围（即$max - min + 1$），空间复杂度为$$O(n + k)$$。计数排序适用于整数排序，且整数的范围不大于输入数组的长度。
+
+\subsection{基数排序}
+基数排序的思想是，通过对每一位的数字进行排序，逐步构建出完整的排序结果。基数排序通常使用计数排序作为子排序算法。
+
+\begin{algorithm}[H]
+\caption{基数排序}\label{alg:[Radix Sort]}
+\textbf{Input:} $a[n], d$ \\
+
+\textbf{Aim:} Sort $a[n]$ based on d digits \\
+
+\BlankLine
+\For{i from 1 to d}{
+  Counting-Sort(a, n, i)\\ 
+}
+\textbf{Output:} $a[n]$
+\end{algorithm}
+其中，$Counting-Sort(a, n, i)$表示对数组$a[n]$按照第$i$位数字进行计数排序。这里，我们假设数字的位数为$d$，并且每一位的数字范围为$k$（例如十进制中$k = 10$）。我们必须假设我们的排序是稳定的：也就是说，我们的计数排序不会改变相同数字（在原来数组中）的相对顺序。
+上面算法的时间复杂度是$$O(n \cdot d)$$，其中$n$为数组长度，$d$为数字的位数，空间复杂度为$$O(n + k)$$，其中$k$为数字的基数（例如十进制中$k = 10$）。基数排序适用于整数排序，且整数的范围较大但位数较少的情况。
+
+
+
+\section{随机化算法（Randomized Algorithms）}
+\subsection{Randomized-QuickSort} 
+
+\begin{algorithm}[H]
+\caption{随机快速排序}\label{alg:[Randomized Quick Sort]}
+\textbf{Input:} $a[n], p, q$ \\
+\textbf{Aim:} Sort $a[n]$ \\
+\BlankLine
+\If{$p < q$}{
+  i = Random(p, q)\\
+  swap(a[i], a[q])\\
+  pivot = A[q] \\
+  i = p \\
+  \For{j from p to q - 1}{
+    \If{a[j] $\leq$ pivot}{
+      swap(a[i], a[j])\\
+      i = i + 1\\
+    }
+  }
+  Quick-Sort(a, p, i - 1)\\
+  Quick-Sort(a, i, q)\\
+}
+\textbf{Output:} $a[n]$
+\end{algorithm}
+上面的算法描述了随机选择pivot的快速排序。接下来我们来分析它的复杂度。
+\begin{theorem}
+  Randomized-QuickSort的期望时间复杂度为$O(n\log n)$。
+\end{theorem}
+\begin{proof}
+  令随机变量$X = X(n)$为长度为$n$的数组的Randomized-QuickSort的交换次数。我们有
+  $X(n)\leq T(n)$，这是因为运行的总时间比交换的次数要多，而其余操作仅仅是常数项。我们有
+  \begin{align*}
+    X(n) \leq T(n) = O(X(n)) \Leftrightarrow T(n) = \Theta(X(n))
+  \end{align*}
+  因此，我们只需要证明$X(n)$的期望值。首先我们有
+  \begin{align*} 
+    X(n) = \sum_{i = 1}^{n-1}\sum_{j = i + 1}^n X_{i, j} 
+  \end{align*} 
+  其中$X_{i,j}$表示$z_i, z_j$之间是否进行了交换。这种思想被称为指示器法。 
+  现在我们计算$\Ex{X(n)}$：
+  \begin{align*}
+    \Ex{X(n)} = \sum_{i = 1}^{n - 1}\sum_{j = i + 1}^n \Ex{X_{i, j}} =\sum_{i = 1}^{n}\sum_{j = 1}^n \Pro{Compare(z_i, z_j)} 
+  \end{align*}
+  我们考虑第i小和第j小的数（$j > i$）是否会比较，如果我们选取了小于，我们之后总要选取在$z_i, z_j$之间的数，这等价于直接在这其中随机选取pivot，此类情况处于在$z_i, z_j$之间选数的样本空间中，不再考虑。
+  因此我们只需要考虑
+  \begin{itemize} 
+    \item 如果$z_i$和$z_j$之间的数被选为pivot，那么它们不会交换；
+    \item 如果$z_i$和$z_j$之间的数没有被选为pivot，那么它们会交换。
+  \end{itemize}
+  显然，当且仅当两个数被选为pivot的时候才会被比较。因此，$\Pro{Compare(z_i, z_j)} = 2\times \frac{1}{j - i + 1}$。
+  从而 
+  \begin{align*} 
+    \Ex{X} &= 2\sum_{i = 1}^{n - 1} \sum_{j = i + 1}^n\frac{1}{j - i + 1} &\\ 
+           &= 2\sum_{i = 1}^{n - 1}(\frac{1}{2} + \frac{1}{3} + \cdots + \frac{1}{n - i + 1})&\\
+           &\leq 2\sum_{i = 1}^{n - 1}(\ln n + 1)& \\
+           &= 2(n - 1)(\ln n + 1)&\\
+           &= O(n \log n)&
+  \end{align*}
+  这就完成了证明。上述的证明表示，比较次数是$O(n \log n)$，因此在随机输入上，随机算法总是表现出较好的性质。
+\end{proof}
+同样，我们可以得出其期望下界是$\Omega(n \log n)$。这是很自然的，我们只需要将上面的不等式放缩到$n/2$，就可以得到下界。
+\begin{align*} 
+  \Ex{X} &\geq 2\sum_{i = 1}^{n/2} \sum_{j = i + 1}^{n/2}\frac{1}{j - i + 1} &\\ 
+         &\geq 2\sum_{i = 1}^{n/2}(\ln (n/2) + 1)& \\
+         &= 2(n/2 - 1)(\ln (n/2) + 1)&\\
+         &= \Omega(n \log n)&
+\end{align*}
+因此，我们得出结论，Randomized-QuickSort的期望时间复杂度为$\Theta(n \log n)$。
+
+\section{基于比较的排序下界}
+\subsection{比较排序的下界}
+\begin{theorem}
+  对于任意的比较排序算法，其时间复杂度下界为$\Omega(n\log n)$。
+\end{theorem}
+这是一个经典的结果，这表明我们不能够构造出更加高效的基于比较的排序（桶排序和基数排序则可以达到更高的效率，但是它们并不基于比较，有局限性）。
+
+\subsection{证明基于比较排序的下界}
+\begin{proof}
+  我们通过构造决策树来证明比较排序的下界。对于一个长度为$n$的数组，比较排序算法在每一步都需要通过比较两个元素来决定它们的相对顺序。我们可以将这些比较看作是一个决策树的节点，每个节点都有两个子节点，分别对应于比较结果为真和为假的情况。
+
+  对于一个长度为$n$的数组，最坏情况下的比较次数等于决策树的高度。由于每个内部节点都有两个子节点，因此决策树的总节点数为$2^h$，其中$h$为树的高度。对于一个长度为$n$的数组，决策树的叶子节点数为$n!$，因为每个叶子节点对应于一个可能的排序结果。
+
+  因此，我们有
+  \begin{align*}
+    2^h &\geq n! \\
+    h &\geq \log_2(n!)
+  \end{align*}
+  根据斯特林公式，我们有
+  \begin{align*}
+    \log_2(n!) &\sim n\log_2 n - n
+  \end{align*}
+  因此，我们得到了比较排序的下界：
+  \begin{align*}
+    h &\geq \log_2(n!) \sim n\log_2 n - n \\
+    &\Rightarrow h = \Omega(n\log n)
+  \end{align*}
+\end{proof}
+
+\chapter{数据结构}
+
+\section{栈、队列、链表、堆}
+
+\section{二叉搜索树}
+二叉搜索树是一类允许快速查找、插入和删除的数据结构。每个节点包含一个键值，并且满足以下性质：
+\begin{itemize}
+  \item 对于每个节点，其左子树中的所有键值都小于该节点的键值；
+  \item 对于每个节点，其右子树中的所有键值都大于该节点的键值；
+\end{itemize}
+\subsection{朴素二叉树}
+我们可以简单地实现一棵二叉树并实现若干维护的操作：
+
+\begin{algorithm}[H]
+\caption{二叉树的插入}\label{alg:[BST Insert]}
+\textbf{Input:} Binary Search Tree $T$, key $k$ \\
+\textbf{Aim:} Insert key $k$ into $T$ \\
+\BlankLine
+newNode = Create-Node(k)\\
+y = NULL\\
+x = T.root\\
+\While{$x \neq NULL$}{
+  y = x\\
+  \If{newNode.key < x.key}{
+    x = x.left\\
+  }
+  \Else{
+    x = x.right\\
+  }
+}
+\If{y == NULL}{
+  T.root = newNode\\
+}
+\ElseIf{newNode.key < y.key}{
+  y.left = newNode\\
+}
+\Else{
+  y.right = newNode\\
+}
+\Return T\\
+\textbf{Output:} Updated Binary Search Tree $T$
+\end{algorithm}
+
+\newpage
+接下来，我们可以实现在二叉树上的搜索：
+
+\begin{algorithm}[H]
+\caption{二叉树的搜索}\label{alg:[BST Search]}
+\textbf{Input:} Binary Search Tree $T$, key $k$ \\
+\textbf{Aim:} Search for key $k$ in $T$ \\
+\BlankLine
+x = T.root\\  
+\While{$x \neq NULL$ and $k \neq x.key$}{
+  \If{k < x.key}{
+    x = x.left\\
+  }
+  \Else{
+    x = x.right\\
+  }
+}
+\Return x\\
+\textbf{Output:} Node with key $k$ or NULL if not found
+\end{algorithm}
+
+\newpage
+然后，我们可以结合搜索实现删除操作：
+
+\begin{algorithm}[H]
+\caption{二叉树的删除}\label{alg:[BST Delete]}
+\textbf{Input:} Binary Search Tree $T$, key $k$ \\
+\textbf{Aim:} Delete key $k$ from $T$ \\
+\BlankLine
+nodeToDelete = BST-Search(T, k)\\ 
+\If{nodeToDelete == NULL}{
+  \Return T\\
+}
+\If{nodeToDelete.left == NULL}{
+  Transplant(T, nodeToDelete, nodeToDelete.right)\\
+}
+\ElseIf{nodeToDelete.right == NULL}{
+  Transplant(T, nodeToDelete, nodeToDelete.left)\\
+}
+\Else{
+  successor = Tree-Minimum(nodeToDelete.right)\\
+  \If{successor.parent $\neq$ nodeToDelete}{
+    Transplant(T, successor, successor.right)\\
+    successor.right = nodeToDelete.right\\
+    successor.right.parent = successor\\
+  }
+  Transplant(T, nodeToDelete, successor)\\
+  successor.left = nodeToDelete.left\\
+  successor.left.parent = successor\\
+}
+\Return T\\
+\textbf{Output:} Updated Binary Search Tree $T$
+\end{algorithm}
+
+我们来分析上述操作的时间复杂度，假设有$n$个节点（此时，我们不假设树是平衡的）
+\begin{itemize} 
+  \item 插入操作：在最坏情况下，插入操作需要遍历树的高度，因此时间复杂度为$O(h)$，其中$h$为树的高度。在平均情况下，对于随机插入的节点，时间复杂度为$O(\log n)$。
+  \item 搜索操作：类似于插入操作，搜索操作的时间复杂度也是$O(h)$，在平均情况下为$O(\log n)$。
+  \item 删除操作：删除操作同样需要遍历树的高度，因此时间复杂度为$O(h)$，在平均情况下为$O(\log n)$。
+  \item  空间复杂度：二叉搜索树的空间复杂度为$O(n)$，因为每个节点都需要存储其键值和指向其子节点的指针。
+\end{itemize}
+
+但是，在最坏情况下，二叉树会退化为链表，此时，所有操作的时间复杂度都会变为$O(n)$。为了避免这种情况，我们可以使用自平衡二叉搜索树（如AVL树或红黑树）来确保树的高度始终保持在$O(\log n)$。
+
+\subsection{AVL树}
+AVL树是一种自平衡的二叉搜索树，具有以下性质：
+\begin{itemize}
+  \item 对于每个节点，其左子树和右子树的高度差（平衡因子）至多为1；
+  \item 通过旋转操作来保持树的平衡。
+\end{itemize}
+AVL树的插入、删除和查找操作的时间复杂度均为$O(\log n)$。
+
+我们来证明AVL树的高度是对数级别的。
+\begin{theorem} 
+  $$
+  h_{AVL} = \frac{1}{\log \phi} \log n + O(1) \approx 1.44 \log n
+  $$
+\end{theorem}
+
+\begin{proof} 
+  我们知道，AVL树的每一个平衡因子只能是-1, 0, 1。我们定义$N(h)$为高度为$h$的AVL树的最小节点数。那么，我们有以下递推关系：
+  \begin{align*}
+    N(h) = 1 + N(h - 1) + N(h - 2)
+  \end{align*}
+  通过解这个递推关系，我们可以得到：
+  \begin{align*}
+    N(h) &\geq N(h - 1) + N(h - 2) \\
+    &\geq F_{h + 2} - 1
+  \end{align*}
+  其中，$F_n$是斐波那契数列。由此，我们可以得到AVL树的高度与节点数之间的关系：
+  \begin{align*}
+    h_{AVL} &\leq N(h_{AVL}) \\
+    &\leq F_{h_{AVL} + 2} - 1
+  \end{align*}
+  结合斐波那契数列的性质，我们可以得出结论：
+  \begin{align*}
+    h_{AVL} = O(\log n)
+  \end{align*}
+\end{proof}
+
+我们很容易就可以知道AVL树是如何维护这个性质的。例如，我们插入一个节点之后，我们可以通过计算每个节点的平衡因子来判断是否需要进行旋转操作。如果某个节点的平衡因子超过了1或-1，我们就需要进行相应的旋转操作来恢复平衡。旋转操作包括单旋转和双旋转，具体取决于失衡的类型（左左、左右、右右、右左）。
+
+\subsection{红黑树}
+
+
+\subsection{Splay树}
+
+\chapter{动态规划} 
+
+我们通过动态规划来解决一些优化问题。通常，我们在计算一个问题的时候，会重复地计算某些问题。通常，我们可以通过递归的方式处理这一类问题。问题是，这样通常会导致计算规模的指数级增长。为了避免这种情况，我们可以使用动态规划来存储已经计算过的子问题的结果，从而避免重复计算。
+
+动态规划的核心思想是状态转移方程。我们通过已经完成计算的若干子结构来组合形成一个更大的结构。一个动态规划问题通常如下: $dp(i_1, i_2, \cdots, i_k) = n$。这表明，当前的状态具有若干的参数（或者说，特征），这些特征表征了一个优化对象。我们通过这些特征来定义状态转移方程，从而计算出最终的结果。例如，对于某些求最大的问题，我们通常会写出$dp(i,j) = \max_{l, k}(\cdots) $来表示状态转移。这样做的前提是，我们的当前状态并不会影响前面的优化对象。如果当前的状态对于前面的状态是具有反馈的，我们可能需要记忆化搜索来实现。
+
+因此，在对于任何一个问题进行分析之前，关键在于识别其中划分子问题的依据，这种依据就是特征。因此我们的步骤如下： 
+\begin{itemize}
+  \item 识别问题划分的依据（考虑dp表格的维度的含义），考虑优化对象（最大值、最小值）；
+  \item 讨论状态转移，讨论特殊情况，得出转移方程；
+  \item 确定初始条件和边界条件；
+  \item 实现动态规划算法。
+\end{itemize}
+
+
+
+
+
+\end{document}

@@ -1,0 +1,326 @@
+\documentclass[12pt,a4paper,UTF8]{ctexart}
+\usepackage[top=2cm, bottom=3cm, left=2.5cm, right=2.5cm]{geometry} % 页边距
+\usepackage{amsmath,amssymb}    % 数学公式
+\usepackage{graphicx}           % 图片插入
+\usepackage{booktabs}           % 专业表格
+\usepackage{multirow}            % 表格跨行
+\usepackage{listings}
+\usepackage{bussproofs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{multirow}   % 合并行
+\usepackage{hhline}     % 绘制自定义水平线
+\usepackage{array}      % 调整列格式
+\usepackage[colorlinks=true]{hyperref} % 超链接
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathpartir}
+\usepackage{amsthm}
+\usepackage{longtable}
+\usepackage{algorithm}
+\usetikzlibrary{positioning,calc,arrows.meta}
+\usepackage{algpseudocode}
+\usepackage{algorithmicx}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\theoremstyle{plain}
+\newtheorem{theorem}{\indent Theorem}
+\newtheorem{lemma}[theorem]{\indent Lemma}
+\newtheorem{conjecture}[theorem]{\indent Conjecture}
+\newtheorem{note}[theorem]{\indent Notation}
+\newtheorem{proposition}[theorem]{\indent Proposition}
+\newtheorem{corollary}[theorem]{\indent 推论}
+\newtheorem{definition}{\indent Definition}
+\newtheorem{example}{\indent Example}
+\newtheorem{remark}{\indent Remark}
+\newenvironment{solution}{\begin{proof}[\indent\bf Solution]}{\end{proof}}
+\renewcommand{\proofname}{\indent\bf Proof}
+\lstset{
+ language=c++, % 设置语言
+ basicstyle=\ttfamily, % 设置字体族
+ breaklines=true, % 自动换行
+ keywordstyle=\bfseries\color{Aquamarine}, % 设置关键字为粗体，颜色为 NavyBlue
+ morekeywords={}, % 设置更多的关键字，用逗号分隔
+ emph={self}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置代码与边框的距离
+}
+
+
+
+\def\ctime{\bf{TIME}}
+\def\cspace{\bf{SPACE}}
+\def\ncone{\bf{NC^1}}
+\def\logsp{\bf{L}}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+
+\title{\bf{Lab3 Answers}}
+\author{Yanqiao Chen(12412115), SUSTech, Shenzhen\\
+        Instructor: Dr.Pietro S. Oliveto}
+
+\begin{document}
+\setlength{\arrayrulewidth}{0.4pt}
+\newcommand{\thickline}{\noalign{\hrule height 2pt}}
+
+\maketitle
+
+\section{Question 3.1} 
+
+\begin{tikzpicture}[
+    box/.style={rectangle, draw, minimum width=0.8cm, minimum height=0.6cm, font=\small},
+    level/.style={sibling distance=60mm/#1},
+    edge from parent/.style={draw, -Stealth},
+    split/.style={red!60, font=\scriptsize},
+    merge/.style={blue!60, font=\scriptsize}
+]
+
+% Define array drawing command
+\newcommand{\drawarray}[2]{
+    \foreach \num [count=\i] in {#2} {
+        \node[box] at (\i*0.8,0) {\num};
+    }
+}
+
+
+% Original array
+\node[font=\bfseries, anchor=west] at (0, 0) {Original:};
+\foreach \num [count=\i] in {12, 10, 4, 2, 9, 6, 5, 25, 8} {
+    \node[box] at (2.5+\i*0.8, 0) {\num};
+}
+
+% Level 1 - Split into two halves
+\node[anchor=east] at (2, -2.5) {Level 1:};
+\foreach \num [count=\i] in {12, 10, 4, 2, 9} {
+    \node[box] at (2.5+\i*0.8, -2.5) {\num};
+}
+\foreach \num [count=\i] in {6, 5, 25, 8} {
+    \node[box] at (7.5+\i*0.8, -2.5) {\num};
+}
+\draw[-Stealth, red!60] (6, -0.5) -- (5, -2.0);
+\draw[-Stealth, red!60] (7.5, -0.5) -- (9.5, -2.0);
+
+% Level 2 - Split into quarters
+\node[anchor=east] at (2, -4) {Level 2:};
+\foreach \num [count=\i] in {12, 10, 4} {
+    \node[box] at (2.5+\i*0.8, -4) {\num};
+}
+\foreach \num [count=\i] in {2, 9} {
+    \node[box] at (6.3+\i*0.8, -4) {\num};
+}
+\foreach \num [count=\i] in {6, 5} {
+    \node[box] at (8.7+\i*0.8, -4) {\num};
+}
+\foreach \num [count=\i] in {25, 8} {
+    \node[box] at (10.7+\i*0.8, -4) {\num};
+}
+\draw[-Stealth, red!60] (4.5, -3.0) -- (3.7, -3.5);
+\draw[-Stealth, red!60] (5.5, -3.0) -- (7.1, -3.5);
+\draw[-Stealth, red!60] (9.5, -3.0) -- (9.3, -3.5);
+\draw[-Stealth, red!60] (10, -3.0) -- (11.3, -3.5);
+
+% Level 3 - Further splits
+\node[anchor=east] at (2, -5.5) {Level 3:};
+\foreach \num [count=\i] in {12, 10} {
+    \node[box] at (2.5+\i*0.8, -5.5) {\num};
+}
+\node[box] at (5.7, -5.5) {4};
+\node[box] at (7.1, -5.5) {2};
+\node[box] at (7.9, -5.5) {9};
+\node[box] at (9.5, -5.5) {6};
+\node[box] at (10.3, -5.5) {5};
+\node[box] at (11.5, -5.5) {25};
+\node[box] at (12.3, -5.5) {8};
+
+\draw[-Stealth, red!60] (3.7, -4.5) -- (3.3, -5.0);
+\draw[-Stealth, red!60] (4.5, -4.5) -- (5.7, -5.0);
+\draw[-Stealth, red!60] (7.5, -4.5) -- (7.5, -5.0);
+\draw[-Stealth, red!60] (9.5, -4.5) -- (9.5, -5.0);
+\draw[-Stealth, red!60] (10.1, -4.5) -- (10.3, -5.0);
+\draw[-Stealth, red!60] (11.5, -4.5) -- (11.5, -5.0);
+\draw[-Stealth, red!60] (12.1, -4.5) -- (12.3, -5.0);
+
+% Level 4 - Individual elements
+\node[anchor=east] at (2, -7) {Level 4:};
+\node[box] at (2.5, -7) {12};
+\node[box] at (3.3, -7) {10};
+\node[box] at (5.7, -7) {4};
+\node[box] at (7.1, -7) {2};
+\node[box] at (7.9, -7) {9};
+\node[box] at (9.5, -7) {6};
+\node[box] at (10.3, -7) {5};
+\node[box] at (11.5, -7) {25};
+\node[box] at (12.3, -7) {8};
+
+\draw[-Stealth, red!60] (2.9, -6.0) -- (2.5, -6.5);
+\draw[-Stealth, red!60] (3.7, -6.0) -- (3.3, -6.5);
+\draw[-Stealth, red!60] (5.7, -6.0) -- (5.7, -6.5);
+\draw[-Stealth, red!60] (7.5, -6.0) -- (7.5, -6.5);
+\draw[-Stealth, red!60] (9.9, -6.0) -- (9.9, -6.5);
+\draw[-Stealth, red!60] (11.9, -6.0) -- (11.9, -6.5);
+
+% Merge Level 1
+\node[anchor=east] at (2, -8.5) {Merge 1:};
+\foreach \num [count=\i] in {10, 12} {
+    \node[box, fill=blue!10] at (2.5+\i*0.8, -8.5) {\num};
+}
+\node[box, fill=blue!10] at (5.7, -8.5) {4};
+\foreach \num [count=\i] in {2, 9} {
+    \node[box, fill=blue!10] at (6.7+\i*0.8, -8.5) {\num};
+}
+\foreach \num [count=\i] in {5, 6} {
+    \node[box, fill=blue!10] at (9.1+\i*0.8, -8.5) {\num};
+}
+\foreach \num [count=\i] in {8, 25} {
+    \node[box, fill=blue!10] at (11.1+\i*0.8, -8.5) {\num};
+}
+
+\draw[-Stealth, blue!60] (2.5, -7.5) -- (2.9, -8.0);
+\draw[-Stealth, blue!60] (3.3, -7.5) -- (3.7, -8.0);
+\draw[-Stealth, blue!60] (5.7, -7.5) -- (5.7, -8.0);
+\draw[-Stealth, blue!60] (7.7, -7.5) -- (7.9, -8.0);
+\draw[-Stealth, blue!60] (9.5, -7.5) -- (9.5, -8.0);
+\draw[-Stealth, blue!60] (10.3, -7.5) -- (10.7, -8.0);
+\draw[-Stealth, blue!60] (11.5, -7.5) -- (11.5, -8.0);
+\draw[-Stealth, blue!60] (12.3, -7.5) -- (11.9, -8.0);
+
+% Merge Level 2
+\node[anchor=east] at (2, -10) {Merge 2:};
+\foreach \num [count=\i] in {4, 10, 12} {
+    \node[box, fill=blue!20] at (2.5+\i*0.8, -10) {\num};
+}
+\foreach \num [count=\i] in {2, 9} {
+    \node[box, fill=blue!20] at (6.7+\i*0.8, -10) {\num};
+}
+\foreach \num [count=\i] in {5, 6} {
+    \node[box, fill=blue!20] at (9.1+\i*0.8, -10) {\num};
+}
+\foreach \num [count=\i] in {8, 25} {
+    \node[box, fill=blue!20] at (11.1+\i*0.8, -10) {\num};
+}
+
+\draw[-Stealth, blue!60] (3.7, -9.0) -- (3.7, -9.5);
+
+\draw[-Stealth, blue!60] (5.7, -9.0) -- (4.5, -9.5);
+\draw[-Stealth, blue!60] (7.9, -9.0) -- (7.9, -9.5);
+\draw[-Stealth, blue!60] (10.1, -9.0) -- (10.1, -9.5);
+\draw[-Stealth, blue!60] (12.3, -9.0) -- (12.3, -9.5);
+
+% Merge Level 3
+\node[anchor=east] at (2, -11.5) {Merge 3:};
+\foreach \num [count=\i] in {2, 4, 9, 10, 12} {
+    \node[box, fill=blue!30] at (2.5+\i*0.8, -11.5) {\num};
+}
+\foreach \num [count=\i] in {5, 6, 8, 25} {
+    \node[box, fill=blue!30] at (7.7+\i*0.8, -11.5) {\num};
+}
+
+\draw[-Stealth, blue!60] (3.7, -10.5) -- (4.5, -11.0);
+\draw[-Stealth, blue!60] (7.5, -10.5) -- (6.5, -11.0);
+\draw[-Stealth, blue!60] (10.1, -10.5) -- (10.1, -11.0);
+\draw[-Stealth, blue!60] (12.3, -10.5) -- (11.1, -11.0);
+
+% Final Merge
+\node[anchor=east] at (2, -13) {Final:};
+\foreach \num [count=\i] in {2, 4, 5, 6, 8, 9, 10, 12, 25} {
+    \node[box, fill=green!20] at (2.5+\i*0.8, -13) {\num};
+}
+
+\draw[-Stealth, blue!60] (4.9, -12.0) -- (5.7, -12.5);
+\draw[-Stealth, blue!60] (10.1, -12.0) -- (8.5, -12.5);
+
+\end{tikzpicture}
+
+In this picture, we ignore the phases of showing individual elements.
+
+\section{Question 3.2}
+\begin{proof}
+    Let us verify the base case when $k = 0$: 
+    \begin{align*} 
+        T(1) = d \cdot 1 + c \log 1 = d
+    \end{align*}
+    which holds true as $T(1) = d$.
+    Now, we assume that the hypothesis holds for $n = 2^k$ where $k \geq 1$, i.e., 
+    \begin{align*} 
+        T(2^k) = d(2^k) + ck(2^k) 
+    \end{align*}
+    Then, for $n = 2^{k + 1}$, we obtain:
+    \begin{align*}
+        T(2^{k + 1}) &= 2T(2^{k + 1}/2) + c2^{k + 1} &\\ 
+             &= 2T(2^k) + c2^{k + 1}& \\
+             &= 2(d2^k + ck2^k) + c2^{k + 1}&\\
+             &= d2^{k + 1} + c(k\cdot 2^{k + 1} + 2^{k + 1})&\\
+             &= d2^{k + 1} + c(k + 1)2^{k + 1}&
+    \end{align*}
+    Thus, by the principle of mathematical induction, we conclude that the hypothesis holds for all $n = 2^k$ where $k \geq 0$. 
+\end{proof}
+
+\section{Question 3.3}
+Recalling Master Theorem, we have:
+\begin{theorem}
+    Let $a \geq 1$ and $b > 1$ be constants, let $f(n)$ be a function, and let $T(n)$ be defined on the nonnegative integers by the recurrence
+    \begin{align*}
+        T(n) = aT(n/b) + f(n)
+    \end{align*}
+    where we interpret $n/b$ as either $\floor{n/b}$ or $\lceil n/b \rceil$. Then $T(n)$ has the following asymptotic bounds:
+    \begin{itemize}
+        \item If there exists a constant $\epsilon > 0$ such that $f(n) = O(n^{\log_b a - \epsilon})$, then $T(n) = \Theta(n^{\log_b a})$.
+        \item If $f(n) = \Theta(n^{\log_b a} \log^k n)$ for some $k \geq 0$, then $T(n) = \Theta(n^{\log_b a} \log^{k + 1} n)$.
+        \item If there exists a constant $\epsilon > 0$ such that $f(n) = \Omega(n^{\log_b a + \epsilon})$, and if $af(n/b) \leq cf(n)$ for some constant $c < 1$ and all sufficiently large $n$, then $T(n) = \Theta(f(n))$.
+    \end{itemize}
+\end{theorem}
+\subsection{Subquestion 1: $T(n) = 2T(n/4) + 1$}
+Let $a = 2, b = 4, \epsilon = 0.5$, then $f(n) = O(1)$, we have $T(n) = \Theta(n^{\log_4 2}) = \Theta(\sqrt{n})$. 
+
+\subsection{Subquestion 2: $T(n) = 2T(n/4) + \sqrt{n}$}
+As $f(n) = \Theta(n^{\log_4 2 }\log ^0 n) = \Theta(\sqrt{n})$, then $T(n) = \Theta(\sqrt{n}\log n)$.
+
+\subsection{Subquestion 3: $T(n) = 2T(n/4) + \sqrt{n}\log^2 n$}
+As $f(n) = \Theta(n^{\log_4 2 }\log ^2 n)$, then $T(n) = \Theta(\sqrt{n}\log^3 n)$.
+
+\subsection{Subquestion 4: $T(n) = 2T(n/4) + n$}
+Let $\epsilon = 0.1$, f(n) = $\Omega(n^{\log_4 2 + 0.1}) = \Omega(n^{0.6})$ and let $c = \frac{1}{2}$, we have $2f(n/4) = n/2 \leq \frac{1}{2}n$. Thus, 
+$T(n) = \Theta(f(n)) = \Theta(n)$.
+
+\section{Question 3.4} 
+\subsection{Psuedocode}
+\begin{algorithm}
+    \caption{Binary Search}
+    \begin{algorithmic}[1]
+        \Function{BinarySearch}{$A, target, low, high$}
+            \State $left \gets low$
+            \State $right \gets high$
+            \While{$left \leq right$}
+                \State $mid \gets left + (right - left) // 2$
+                \If{$A[mid] == target$}
+                    \State \Return $mid$
+                \ElsIf{$A[mid] < target$}
+                    \State $left \gets mid + 1$
+                \Else
+                    \State $right \gets mid - 1$
+                \EndIf
+            \EndWhile
+            \State \Return $-1$  \Comment{Target not found}
+        \EndFunction  
+    \end{algorithmic}
+\end{algorithm}
+
+\subsection{Time Complexity Analysis}
+Every loop iteration reduce the search problem size by half. Thus, if time complexity for size $n$ is $T(n)$, then after the loop, 
+we need to solve a subproblem of size $n/2$. The time complexity can be expressed as $T(n/2)$. Within each loop, the operations take constant time, i.e., $\Theta(1)$. Therefore, we have the recurrence relation:
+\begin{align*} 
+    T(n) = T(n/2) + \Theta(1)
+\end{align*}
+By Master Theorem, we have $a = 1, b = 2, f(n) = \Theta(1), k = 0$, and $f(n) = \Theta(n^{\log_2 1} \log^0 n) = \Theta(1)$, which corresponds to case 2 in Master Theorem. Therefore, the time complexity is $\Theta(\log n)$.
+
+\section{Question 3.5}
+The code has been submitted on the Online Judge platform.
+
+\end{document}

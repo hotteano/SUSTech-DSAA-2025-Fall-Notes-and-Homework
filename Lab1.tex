@@ -1,0 +1,236 @@
+\documentclass[12pt,a4paper,UTF8]{ctexart}
+\usepackage[top=2cm, bottom=3cm, left=2.5cm, right=2.5cm]{geometry} % 页边距
+\usepackage{amsmath,amssymb}    % 数学公式
+\usepackage{graphicx}           % 图片插入
+\usepackage{booktabs}           % 专业表格
+\usepackage{multirow}            % 表格跨行
+\usepackage{listings}
+\usepackage{bussproofs}
+\usepackage{tikz}
+\usepackage{multirow}   % 合并行
+\usepackage{hhline}     % 绘制自定义水平线
+\usepackage{array}      % 调整列格式
+\usepackage[colorlinks=true]{hyperref} % 超链接
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathpartir}
+\usepackage{amsthm}
+\usepackage{longtable}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{algorithm2e}
+\theoremstyle{plain}
+\newtheorem{theorem}{\indent Theorem}
+\newtheorem{lemma}[theorem]{\indent Lemma}
+\newtheorem{conjecture}[theorem]{\indent Conjecture}
+\newtheorem{note}[theorem]{\indent Notation}
+\newtheorem{proposition}[theorem]{\indent Proposition}
+\newtheorem{corollary}[theorem]{\indent 推论}
+\newtheorem{definition}{\indent Definition}
+\newtheorem{example}{\indent Example}
+\newtheorem{remark}{\indent Remark}
+\newenvironment{solution}{\begin{proof}[\indent\bf Solution]}{\end{proof}}
+\renewcommand{\proofname}{\indent\bf Proof}
+\lstset{
+ language=c++, % 设置语言
+ basicstyle=\ttfamily, % 设置字体族
+ breaklines=true, % 自动换行
+ keywordstyle=\bfseries\color{Aquamarine}, % 设置关键字为粗体，颜色为 NavyBlue
+ morekeywords={}, % 设置更多的关键字，用逗号分隔
+ emph={self}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置代码与边框的距离
+}
+\def\ctime{\bf{TIME}}
+\def\cspace{\bf{SPACE}}
+\def\ncone{\bf{NC^1}}
+\def\logsp{\bf{L}}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+
+\title{\bf{Lab1 Answers}}
+\author{Yanqiao Chen(12412115), SUSTech, Shenzhen\\
+        Instructor: Dr.Pietro S. Oliveto}
+
+\begin{document}
+\setlength{\arrayrulewidth}{0.4pt}
+\newcommand{\thickline}{\noalign{\hrule height 2pt}}
+
+\maketitle
+
+\section{Question 1.1}
+The iteration is shown as followed(in iteration order):\\
+\begin{center}
+    
+
+\begin{tikzpicture}
+  % 定义数字
+  \def\nums{24,5,6,23,42,45,2,1,8}
+
+  % 画框
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+\begin{center}
+    
+
+\begin{tikzpicture}
+  % 定义数字
+  \def\nums{1,5,6,23,42,45,2,24,8}
+
+  % 画框
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+\begin{center}
+    
+
+\begin{tikzpicture}
+  % 定义数字
+  \def\nums{1,2,6,23,42,45,5,24,8}
+
+  % 画框
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+    
+
+\begin{tikzpicture}
+  % 定义数字
+  \def\nums{1,2,5,23,42,45,6,24,8}
+
+  % 画框
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+    
+
+\begin{tikzpicture}
+  % 定义数字
+ \def\nums{1,2,5,6,42,45,23,24,8}
+
+  % 画框
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+
+
+\end{center}
+\begin{center}
+    
+
+\begin{tikzpicture}
+  % 定义数字
+ \def\nums{1,2,5,6,8,45,23,24,42}
+
+  % 画框
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+
+
+\end{center}
+
+\begin{center}
+
+\begin{tikzpicture}
+  % 定义数字
+  \def\nums{1,2,5,6,8,23,45,24,42}
+
+  % 画框
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+
+
+\end{center}
+
+\begin{center}
+
+\begin{tikzpicture}
+  % 定义数字
+  \def\nums{1,2,5,6,8,23,24,45,42}
+
+  % 画框
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+
+\begin{tikzpicture}
+  % 定义数字
+  \def\nums{1,2,5,6,8,23,24,42,45}
+
+  % 画框
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+
+\section{Question 1.2}
+\begin{proof} 
+w.l.o.g. assume that we will sort the array to not descending order, we notice that the loop invariant could be: 
+\textbf{The sorted part is ranked by not descending order and the elements in the sorted part are always smaller than those in the not sorted part.}
+We may check this loop invariant as follow:
+\begin{itemize}
+    \item \textbf{Initialization}: The sorted part is empty, the loop invariant is trivally true.
+    \item \textbf{Maintenance}: We assume that the loop invariant is true before a certain loop. For each loop, we find the smallest element and add it into the sorted part. In the last loop, the elements in the sorted part
+          are smaller than those in the not sorted part. To be specific, we note that $A[1\cdots i]$ is the sorted part(the notation represents the elements ranging from 1 to i in the array). From the loop invariant, we know 
+          that the selected element is bigger than or equal to every element in $A[1\cdots i]$, thus we add it to the right side of $A[1\cdots i]$ and we 
+          obtain $A[1\cdots i+1]$. Since $A[i+1]$ is bigger than all the elements in $A[1\cdots i]$, thus $A[1\cdots i+1]$ will also be a not descending array. Apart from that, we select the smallest element from the not sorted part and add it into 
+          the sorted part, so now every element in $A[1\cdots i+1]$ is also smaller than the not sorted part. The property holds, thus the loop invariant stays true 
+          if it is true in the previous loop.
+    \item \textbf{Termination}: Finally, the $A[1\cdots n]$ is a not descending array. The array is sorted. 
+\end{itemize} 
+The check above completes the whole proof.
+
+\end{proof}
+
+\section{Question 1.3} 
+
+\subsection{The Best Case} 
+It can be easily noted that if the array was sorted. To be specific, it is sorted by not descending order. In this case, $then$ part and $exchange$ part will never be executed.
+For example, the best case for $\{1,2,3,4,5\}$ is simply itself.
+\subsection{The Worst Case}
+The worst case is to move every element in the sorted array to their left and move the first element to the last position.
+For example, the worst case for $\{1,2,3,4,5\}$ is $\{2, 3, 4, 5, 1\}$. In this case, the $exchange$ operation will be excuted in each loop.
+
+\subsection{Compared with Insertion Sort} 
+In Selection Sort, because the algorithm have to view the array for accurately $\frac{(n-1)n}{2}$ times, so as the $if$ part.
+So, the worst case only increases the operations for $assignment$ and $exchange$ by making every element that is the 
+smallest in the not sorted part not staying on its correct position before every loop. Thus, the worst case constructed above will force the algorithm to exchange element each loop, increasing the operation time in the end.
+\paragraph{} However, in Insertion Sort, the best case is the same, but the 
+worst case is to reverse the sorted array, so the algorithm have to check for maximum time to find where to insert the element. 
+
+\subsection{Question 1.4} 
+The code has been submitted on Online Judge. 
+
+
+
+\end{document}

@@ -1,0 +1,435 @@
+\documentclass[12pt,a4paper,UTF8, draft]{ctexart}
+\usepackage[top=2cm, bottom=3cm, left=2.5cm, right=2.5cm]{geometry} % 页边距
+\usepackage{amsmath,amssymb}    % 数学公式
+\usepackage{graphicx}           % 图片插入
+\usepackage{booktabs}           % 专业表格
+\usepackage{listings}
+\usepackage{bussproofs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{hhline}     % 绘制自定义水平线
+\usepackage{array}      % 调整列格式
+\usepackage[colorlinks=true]{hyperref} % 超链接
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{forest}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathpartir}
+\usepackage{amsthm}
+\usepackage{longtable}
+\usepackage{algorithm}
+\usetikzlibrary{matrix, positioning}
+\usetikzlibrary{positioning,calc,arrows.meta}
+\usepackage{algpseudocode}
+\usepackage[english]{babel}
+\theoremstyle{plain}
+\newtheorem{theorem}{\indent Theorem}
+\newtheorem{lemma}[theorem]{\indent Lemma}
+\newtheorem{conjecture}[theorem]{\indent Conjecture}
+\newtheorem{note}[theorem]{\indent Notation}
+\newtheorem{proposition}[theorem]{\indent Proposition}
+\newtheorem{corollary}[theorem]{\indent 推论}
+\newtheorem{definition}{\indent Definition}
+\newtheorem{example}{\indent Example}
+\newtheorem{remark}{\indent Remark}
+\newenvironment{solution}{\begin{proof}[\indent\bf Solution]}{\end{proof}}
+\renewcommand{\proofname}{\indent\bf Proof}
+\lstset{
+ language=c++, % 设置语言
+ basicstyle=\ttfamily, % 设置字体族
+ breaklines=true, % 自动换行
+ keywordstyle=\bfseries\color{Aquamarine}, % 设置关键字为粗体，颜色为 NavyBlue
+ morekeywords={}, % 设置更多的关键字，用逗号分隔
+ emph={self}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置代码与边框的距离
+}
+
+
+
+\def\ctime{\bf{TIME}}
+\def\cspace{\bf{SPACE}}
+\def\ncone{\bf{NC^1}}
+\def\logsp{\bf{L}}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\Ex}[1]{\mathbb E\left[#1\right]}
+
+\title{\bf{Lab9 Answers}}
+\author{Yanqiao Chen(12412115), SUSTech, Shenzhen\\
+        Instructor: Dr.Pietro S. Oliveto}
+
+\begin{document}
+\setlength{\arrayrulewidth}{0.4pt}
+\newcommand{\thickline}{\noalign{\hrule height 2pt}}
+
+\maketitle
+
+\section{Question 9.1}
+\subsection{Subquestion 1}
+\begin{proof} 
+We prove this by induction. For there is only on node, $h = 0$, there is $2^{0} - 1 = 0$ internal nodes. Assume for $h = k$, we assume that there exists $2^{k} - 1$ internal nodes. We use two complete binary trees with height $k$ to construct a new tree with height $k + 1$. We add a root node and connect the two trees to the root node. The new tree has $2(2^{k} - 1) + 1 = 2^{k + 1} - 1$ internal nodes. Thus, for $h = k + 1$, the number of internal nodes is also satisfied. By induction, we conclude that for a complete binary tree with height $h$, there are $2^{h} - 1$ internal nodes.
+
+\end{proof}
+
+\subsection{Subquestion 2}
+\begin{proof}
+For tree with height $h = 0$, there is one leaf and no internal nodes. The property holds. We assume that the property holds for $h \leq k$, then for $h = k+1$. Take two tree, with one tree $h_1 = k$, $h_2 \leq k$, add a new root node and connect the two root node to the new root. The internal nodes is $N = N_1 + N_2 + 1$, while the leaf node is $N' = (N_1 + 1) + (N_2 + 1)$ according to the assumption. Thus we have $N' = N + 1$. By induction, the property holds for all tree with height $h$.
+\end{proof}
+
+\subsection{Subquestion 3}
+\begin{proof} 
+For $h = 0$, we have $|V| = 1 = |E| + 1$. We assume that the property holds for $h \leq k$, then for $h = k+1$, there are two condition: The root have only one child, or the root have two children. Let's denote the node for the subtree as $|V_s|$ and edges as $|E_s|$.
+
+When the root have only one child, we have $|V| = |V_s| + 1 = |E_s| + 1 + 1 = |E| + 1$, as $|E| = |E_s| + 1$
+
+When the root have two children, we have $|V| = |V_{s1}| + |V_{s2}| + 1 = |E_{s1}| + 1 + |E_{s2}| + 1 + 1 = |E| + 1$, as $|E| = |E_{s1}| + |E_{s2}| + 2$.
+
+By induction, the property holds for all $h$.
+
+\end{proof}
+
+\section{Question 9.2}
+
+Because Tikz do not support drawing a single left or right child, the left or right of a child in the diagram is determined by the description.
+
+\paragraph{1} 
+\begin{enumerate} 
+    \item $11 > 7$: Go right.
+    \item $11 > 10$: Go right.
+    \item $11 < 12$: Go left, and make a new left child node $11$. The insert finishes. 
+\end{enumerate}
+
+\paragraph{2}
+The previous resulting tree:
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={circle, draw, minimum size=0.8cm}
+]
+\node{7}
+child{
+    node{4}
+    child{
+        node{1}
+    }  
+    child{
+        node{5}
+    }   
+}
+child{
+    node{10}
+    child{
+        node{9}
+        child{
+            node{8}
+        }
+    }
+    child{
+        node{12}
+        child{
+            node{11}
+        }
+    }
+};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate} 
+    \item $10$ has two child, its right child have a left child, thus delete $10$, find successor $11$
+    \item Put $11$ on the place of previous $10$.
+\end{enumerate}
+
+\paragraph{3}
+The previous resulting tree:
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={circle, draw, minimum size=0.8cm}
+]
+\node{7}
+child{
+    node{4}
+    child{
+        node{1}
+    }  
+    child{
+        node{5}
+    }   
+}
+child{
+    node{11}
+    child{
+        node{9}
+        child{
+            node{8}
+        }
+    }
+    child{
+        node{12}
+    }
+};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+    \item $10 > 7$: Go right. 
+    \item $10 < 11$: Go left. 
+    \item $10 > 9$: Go right and add a node $10$.
+\end{enumerate} 
+
+\paragraph{4}
+The previous resulting tree: 
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={circle, draw, minimum size=0.8cm}
+]
+\node{7}
+child{
+    node{4}
+    child{
+        node{1}
+    }  
+    child{
+        node{5}
+    }   
+}
+child{
+    node{11}
+    child{
+        node{9}
+        child{
+            node{8}
+        }
+        child{
+            node{10}
+        }
+    }
+    child{
+        node{12}
+    }
+};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate} 
+    \item $8$ is a leaf, delete it directly.
+\end{enumerate}
+
+\paragraph{5} 
+The resulting tree: 
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={circle, draw, minimum size=0.8cm}
+]
+\node{7}
+child{
+    node{4}
+    child{
+        node{1}
+    }  
+    child{
+        node{5}
+    }   
+}
+child{
+    node{11}
+    child{
+        node{9}
+        child{
+            node{10}
+        }
+    }
+    child{
+        node{12}
+    }
+};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate} 
+    \item $7$ have two child, its right child have two child, then find the successor: $9$. 
+    \item delete $7$, put $9$ on it; 
+    \item put $10$ on the left child of $12$. 
+\end{enumerate}
+
+The final result: 
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={circle, draw, minimum size=0.8cm}
+]
+\node{9}
+child{
+    node{4}
+    child{
+        node{1}
+    }  
+    child{
+        node{5}
+    }   
+}
+child{
+    node{11}
+    child{
+        node{10}
+    }
+    child{
+        node{12}
+    }
+};
+\end{tikzpicture}
+\end{center}
+
+\section{Question 9.3} 
+w.l.o.g, we consider that $x$ is not the ancestor of $y$. Then the delete will not influence each other, as the delete will not influence the parent. 
+
+Now we consider $x$ is the ancestor of $y$. If $y$ is in the left subtree of $x$, then the delete will not influence each other, since deleting $y$ only cares about the right subtree. 
+
+If $y$ is in the right subtree of $x$:
+
+If $x$ is not the parent of $y$, then if $y$ is in the right tree of the right child of $x$, then all will be the same, since the successor will not come from the right tree of the right child of $x$. Then, if $y$ is in the left subtree of the right child of $x$. Then, if $y$ is not the successor, then the deleting will not change the successor, thus it will not change the result. If $y$ is the successor of $y$, then it have no left child, deleting it first will result in its successor be the successor of $x$ now. Thus, if we delete $x$ first (We only consider the situation that $x$ have two child, if it have no left child, then it will not influence the right tree.), and $y$ is in the place of $x$, then we delete $y$, and we put the successor in the place. And if we delete $y$ first, then its's successor become the successor of $x$, and the result will remain the same. 
+
+If $x$ is the parent of $y$, then if $y$ have no left child but its right child have two child, then $y$ is the successor of $x$. Deleting $x$ first will put $y$ on its place, and then deleting $y$ will put its successor on its place. On the other hand, deleting $y$ first will put the successor on the place of $y$, then deleting $x$ will put the successor on the place of $x$. Nothing will change. 
+
+Finally, we discuss the situation when $y$ have left subtree. When we delete $x$, we put the successor on the place of $x$. We suppose that $y$ have only one left child (the successor of $x$). Then now $y$ have no left child, deleting it will simply connect its right child on the right of its previous left child. However, if we delete $y$ first, we will put $y$'s successor on the place of $y$, and then we delete $x$, we will put its successor. The result is different! Thus, we can finally give a counterexample: 
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={circle, draw, minimum size=0.8cm}
+]
+\node{9}
+child{
+    node{4}
+    child{
+        node{1}
+    }  
+    child{
+        node{5}
+    }   
+}
+child{
+    node{12}
+    child{
+        node{10}
+    }
+    child{
+        node{14}{
+            child{
+                node{13}
+            }
+        }
+    }
+};
+\end{tikzpicture}
+\end{center}
+
+We delete 12 and 9: 
+
+\textbf{case 12, 9:}
+The result tree will be 
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={circle, draw, minimum size=0.8cm}
+]
+\node{10}
+child{
+    node{4}
+    child{
+        node{1}
+    }  
+    child{
+        node{5}
+    }   
+}
+child{
+    node{13}
+    child{
+        node{14}
+    }
+};
+\end{tikzpicture}
+\end{center}
+
+\textbf{case 9, 12:}
+The result tree will be 
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2cm}, % 第二层子节点间距更小
+    every node/.style={circle, draw, minimum size=0.8cm}
+]
+\node{10}
+child{
+    node{4}
+    child{
+        node{1}
+    }  
+    child{
+        node{5}
+    }   
+}
+child{
+    node{14}
+    child{
+        node{13}    
+    }
+};
+\end{tikzpicture}
+\end{center}
+
+\section{Question 9.4} 
+
+We denote $x.right, x.left, x.parent$ as the right, left child, and the parent of a node.
+
+\begin{algorithm}[H] 
+\begin{algorithmic}[1]
+\Procedure{Tree-Predecessor}{$x$}
+    \If{$x.left \ne NIL$}                     % 情况1：有左子树
+        \State $tmp \gets x.left$
+        \While{$tmp.right \ne NIL$}
+            \State $tmp \gets tmp.right$
+        \EndWhile
+
+        \Return $tmp$
+    \Else                                     % 情况2：无左子树
+        \State $tmp \gets x$                  % 从x开始向上回溯
+        \While{$tmp.parent \ne NIL$ \textbf{and} $tmp.parent.left == tmp$}
+            \State $tmp \gets tmp.parent$     % 只要tmp是左孩子，继续向上
+        \EndWhile
+
+        \Return $tmp.parent$                  % 最终tmp.parent就是前驱（可能为NIL）
+    \EndIf
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\section{Question 9.5} 
+\subsection{Worst Case} 
+We suppose that the input is in descending order. Then building a tree need $1 + 2 + 3 + \cdots + (n-1)$ times comparison, say, $\Theta(n^2)$. Then the inorder tree walk takes $\Theta(n)$. The runtime will be $\Theta(n^2)$. 
+
+\subsection{Best Case} 
+The best case is when the tree is "mostly-balanced", where each insert needs only amoritized $\Theta(\log n)$ runtime. The case will be: $a_1 < a_2, a_3 > a_2, a_4 < a_2, a_1 > a_5 > a_2, a_1 > a_2 > a_6$. Say, the height of binary tree grow in proportion to $\log n$. Thus, the tree building will be $n \log n$, and the inorder walk will be $n$. The runtime will be $\Theta(n \log n)$.
+
+
+
+\end{document}

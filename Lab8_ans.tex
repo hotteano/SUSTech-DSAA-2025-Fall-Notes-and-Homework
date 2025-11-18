@@ -1,0 +1,400 @@
+\documentclass[12pt,a4paper,UTF8]{ctexart}
+\usepackage[top=2cm, bottom=3cm, left=2.5cm, right=2.5cm]{geometry} % 页边距
+\usepackage{amsmath,amssymb}    % 数学公式
+\usepackage{graphicx}           % 图片插入
+\usepackage{booktabs}           % 专业表格
+\usepackage{listings}
+\usepackage{bussproofs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{hhline}     % 绘制自定义水平线
+\usepackage{array}      % 调整列格式
+\usepackage[colorlinks=true]{hyperref} % 超链接
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{forest}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathpartir}
+\usepackage{amsthm}
+\usepackage{longtable}
+\usepackage{algorithm}
+\usetikzlibrary{matrix, positioning}
+\usetikzlibrary{positioning,calc,arrows.meta}
+\usepackage{algpseudocode}
+\usepackage[english]{babel}
+\theoremstyle{plain}
+\newtheorem{theorem}{\indent Theorem}
+\newtheorem{lemma}[theorem]{\indent Lemma}
+\newtheorem{conjecture}[theorem]{\indent Conjecture}
+\newtheorem{note}[theorem]{\indent Notation}
+\newtheorem{proposition}[theorem]{\indent Proposition}
+\newtheorem{corollary}[theorem]{\indent 推论}
+\newtheorem{definition}{\indent Definition}
+\newtheorem{example}{\indent Example}
+\newtheorem{remark}{\indent Remark}
+\newenvironment{solution}{\begin{proof}[\indent\bf Solution]}{\end{proof}}
+\renewcommand{\proofname}{\indent\bf Proof}
+\lstset{
+ language=c++, % 设置语言
+ basicstyle=\ttfamily, % 设置字体族
+ breaklines=true, % 自动换行
+ keywordstyle=\bfseries\color{Aquamarine}, % 设置关键字为粗体，颜色为 NavyBlue
+ morekeywords={}, % 设置更多的关键字，用逗号分隔
+ emph={self}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置代码与边框的距离
+}
+
+
+
+\def\ctime{\bf{TIME}}
+\def\cspace{\bf{SPACE}}
+\def\ncone{\bf{NC^1}}
+\def\logsp{\bf{L}}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\Ex}[1]{\mathbb E\left[#1\right]}
+
+\title{\bf{Lab8 Answers}}
+\author{Yanqiao Chen(12412115), SUSTech, Shenzhen\\
+        Instructor: Dr.Pietro S. Oliveto}
+
+\begin{document}
+\setlength{\arrayrulewidth}{0.4pt}
+\newcommand{\thickline}{\noalign{\hrule height 2pt}}
+
+\maketitle
+
+\section{Question 8.1}
+\begin{tikzpicture}[
+    % 统一的节点样式
+    data/.style={
+        rectangle, 
+        draw, 
+        fill=blue!10, 
+        minimum size=0.7cm, 
+        font=\bfseries, 
+        inner sep=2pt
+    },
+    % 箭头样式（用于链表和操作指示）
+    op_arrow/.style={
+        ->, 
+        thick, 
+        gray
+    },
+    list_arrow/.style={
+        ->, 
+        thick, 
+        black
+    },
+    label_style/.style={
+        font=\small, 
+        anchor=west
+    }
+]
+
+% ======================================================================
+% 1. Stack S Operations (LIFO)
+% ======================================================================
+\node[anchor=west] at (0, 0) {\textbf{1. 栈 $S$ (TOP $\rightarrow$)}};
+\coordinate (start) at (0, -0.5);
+
+% --- 初始状态 ---
+\node[label_style] at (0, -1.0) {初始状态:};
+\draw[dashed, gray] (2.5, -1.35) rectangle (3.2, -0.65);
+\node at (2.85, -1.0) {$\emptyset$};
+
+% --- PUSH(S, 7) ---
+\node[label_style, right=1cm of start, yshift=-1.5cm] (Op1) {PUSH(S, 7):};
+\node[data, right=3.5cm of start, yshift=-1.5cm] (S7_1) {7};
+
+% --- PUSH(S, 4) ---
+\node[label_style, right=1cm of start, yshift=-2.5cm] (Op2) {PUSH(S, 4):};
+\node[data, right=3.5cm of start, yshift=-2.5cm] (S4_2) {4};
+\node[data, right=0pt of S4_2] (S7_2) {7};
+
+% --- PUSH(S, 5) ---
+\node[label_style, right=1cm of start, yshift=-3.5cm] (Op3) {PUSH(S, 5):};
+\node[data, right=3.5cm of start, yshift=-3.5cm] (S5_3) {5};
+\node[data, right=0pt of S5_3] (S4_3) {4};
+\node[data, right=0pt of S4_3] (S7_3) {7};
+
+% --- POP(S) ---
+\node[label_style, right=1cm of start, yshift=-4.5cm] (Op4) {POP(S):};
+\node[data, right=3.5cm of start, yshift=-4.5cm] (S4_4) {4};
+\node[data, right=0pt of S4_4] (S7_4) {7};
+
+% --- PUSH(S, 8) ---
+\node[label_style, right=1cm of start, yshift=-5.5cm] (Op5) {PUSH(S, 8):};
+\node[data, right=3.5cm of start, yshift=-5.5cm] (S8_5) {8};
+\node[data, right=0pt of S8_5] (S4_5) {4};
+\node[data, right=0pt of S4_5] (S7_5) {7};
+
+% --- POP(S) ---
+\node[label_style, right=1cm of start, yshift=-6.5cm] (Op6) {POP(S):};
+\node[data, right=3.5cm of start, yshift=-6.5cm] (S4_6) {4};
+\node[data, right=0pt of S4_6] (S7_6) {7};
+
+% --- POP(S) ---
+\node[label_style, right=1cm of start, yshift=-7.5cm] (Op7) {POP(S):};
+\node[data, right=3.5cm of start, yshift=-7.5cm] (S7_7) {7};
+
+
+% ======================================================================
+\node[anchor=west] at (7, 0) {\textbf{2. 队列 $Q$ (FRONT $\leftarrow$ REAR)}};
+\coordinate (q_start) at (7, -0.5);
+\pgfmathsetmacro{\qx}{5} % queue column x shift (右移数据)
+
+% --- Initial State ---
+\node[label_style] at (7, -1.0) {初始状态:};
+\draw[dashed, gray] (12.5, -1.35) rectangle (13.2, -0.65);
+\node at (12.85, -1.0) {$\emptyset$};
+
+% --- ENQUEUE(Q, 7) ---
+\node[label_style, right=1cm of q_start, yshift=-1.5cm] (Qop1) {ENQUEUE(Q, 7):};
+\node[data, right=\qx cm of q_start, yshift=-1.5cm] (Q7_1) {7};
+
+% --- ENQUEUE(Q, 4) ---
+\node[label_style, right=1cm of q_start, yshift=-2.5cm] (Qop2) {ENQUEUE(Q, 4):};
+\node[data, right=\qx cm of q_start, yshift=-2.5cm] (Q7_2) {7};
+\node[data, right=0pt of Q7_2] (Q4_2) {4};
+
+% --- ENQUEUE(Q, 5) ---
+\node[label_style, right=1cm of q_start, yshift=-3.5cm] (Qop3) {ENQUEUE(Q, 5):};
+\node[data, right=\qx cm of q_start, yshift=-3.5cm] (Q7_3) {7};
+\node[data, right=0pt of Q7_3] (Q4_3) {4};
+\node[data, right=0pt of Q4_3] (Q5_3) {5};
+
+% --- DEQUEUE(Q) ---
+\node[label_style, right=1cm of q_start, yshift=-4.5cm] (Qop4) {DEQUEUE(Q):};
+\node[data, right=\qx cm of q_start, yshift=-4.5cm] (Q4_4) {4};
+\node[data, right=0pt of Q4_4] (Q5_4) {5};
+
+% --- ENQUEUE(Q, 8) ---
+\node[label_style, right=1cm of q_start, yshift=-5.5cm] (Qop5) {ENQUEUE(Q, 8):};
+\node[data, right=\qx cm of q_start, yshift=-5.5cm] (Q4_5) {4};
+\node[data, right=0pt of Q4_5] (Q5_5) {5};
+\node[data, right=0pt of Q5_5] (Q8_5) {8};
+
+% --- DEQUEUE(Q) ---
+\node[label_style, right=1cm of q_start, yshift=-6.5cm] (Qop6) {DEQUEUE(Q):};
+\node[data, right=\qx cm of q_start, yshift=-6.5cm] (Q5_6) {5};
+\node[data, right=0pt of Q5_6] (Q8_6) {8};
+
+% --- DEQUEUE(Q) ---
+\node[label_style, right=1cm of q_start, yshift=-7.5cm] (Qop7) {DEQUEUE(Q):};
+\node[data, right=\qx cm of q_start, yshift=-7.5cm] (Q8_7) {8};
+
+
+% ======================================================================
+% 3. Singly-Linked List L Operations (LIST-PREPEND adds to HEAD)
+\node[anchor=west] at (2, -10.5) {\textbf{3. 单链表 $L$ (HEAD $\to$)}};
+\coordinate (l_start) at (2, -11.0);
+\pgfmathsetmacro{\xshiftlist}{6} % 统一向右偏移量
+
+% --- Initial State ---
+\node[label_style] at (2, -11.5) {初始状态:};
+\node[draw, dashed, gray, right=\xshiftlist cm of l_start, yshift=-0.5cm] (L0) {NIL};
+
+% --- LIST-PREPEND(L, 7) ---
+\node[label_style, right=1cm of l_start, yshift=-1.5cm] (Lp1) {LIST-PREPEND(L, 7):};
+\node[data, right=\xshiftlist cm of l_start, yshift=-1.5cm] (L7_1) {7};
+\node[right=0.5cm of L7_1] (L_nil_1) {NIL};
+\draw[list_arrow] (L7_1.east) -- (L_nil_1.west);
+
+% --- LIST-PREPEND(L, 4) ---
+\node[label_style, right=1cm of l_start, yshift=-2.5cm] (Lp2) {LIST-PREPEND(L, 4):};
+\node[data, right=\xshiftlist cm of l_start, yshift=-2.5cm] (L4_2) {4};
+\node[data, right=0.5cm of L4_2] (L7_2) {7};
+\node[right=0.5cm of L7_2] (L_nil_2) {NIL};
+\draw[list_arrow] (L4_2.east) -- (L7_2.west);
+\draw[list_arrow] (L7_2.east) -- (L_nil_2.west);
+
+% --- LIST-PREPEND(L, 5) ---
+\node[label_style, right=1cm of l_start, yshift=-3.5cm] (Lp3) {LIST-PREPEND(L, 5):};
+\node[data, right=\xshiftlist cm of l_start, yshift=-3.5cm] (L5_3) {5};
+\node[data, right=0.5cm of L5_3] (L4_3) {4};
+\node[data, right=0.5cm of L4_3] (L7_3) {7};
+\node[right=0.5cm of L7_3] (L_nil_3) {NIL};
+\draw[list_arrow] (L5_3.east) -- (L4_3.west);
+\draw[list_arrow] (L4_3.east) -- (L7_3.west);
+\draw[list_arrow] (L7_3.east) -- (L_nil_3.west);
+
+% --- LIST-DELETE(L, 4) ---
+\node[label_style, right=1cm of l_start, yshift=-4.5cm] (Lp4) {LIST-DELETE(L, 4):};
+\node[data, right=\xshiftlist cm of l_start, yshift=-4.5cm] (L5_4) {5};
+\node[data, right=0.5cm of L5_4] (L7_4) {7};
+\node[right=0.5cm of L7_4] (L_nil_4) {NIL};
+\draw[list_arrow] (L5_4.east) -- (L7_4.west);
+\draw[list_arrow] (L7_4.east) -- (L_nil_4.west);
+
+% --- LIST-PREPEND(L, 8) ---
+\node[label_style, right=1cm of l_start, yshift=-5.5cm] (Lp5) {LIST-PREPEND(L, 8):};
+\node[data, right=\xshiftlist cm of l_start, yshift=-5.5cm] (L8_5) {8};
+\node[data, right=0.5cm of L8_5] (L5_5) {5};
+\node[data, right=0.5cm of L5_5] (L7_5) {7};
+\node[right=0.5cm of L7_5] (L_nil_5) {NIL};
+\draw[list_arrow] (L8_5.east) -- (L5_5.west);
+\draw[list_arrow] (L5_5.east) -- (L7_5.west);
+\draw[list_arrow] (L7_5.east) -- (L_nil_5.west);
+
+% --- LIST-DELETE(L, 7) ---
+\node[label_style, right=1cm of l_start, yshift=-6.5cm] (Lp6) {LIST-DELETE(L, 7):};
+\node[data, right=\xshiftlist cm of l_start, yshift=-6.5cm] (L8_6) {8};
+\node[data, right=0.5cm of L8_6] (L5_6) {5};
+\node[right=0.5cm of L5_6] (L_nil_6) {NIL};
+\draw[list_arrow] (L8_6.east) -- (L5_6.west);
+\draw[list_arrow] (L5_6.east) -- (L_nil_6.west);
+
+% --- LIST-DELETE(L, 8) ---
+\node[label_style, right=1cm of l_start, yshift=-7.5cm] (Lp7) {LIST-DELETE(L, 8):};
+\node[data, right=\xshiftlist cm of l_start, yshift=-7.5cm] (L5_7) {5};
+\node[right=0.5cm of L5_7] (L_nil_7) {NIL};
+\draw[list_arrow] (L5_7.east) -- (L_nil_7.west);
+
+\end{tikzpicture}
+
+\newpage
+\section{Question 8.2}
+
+We define two pointers at the front and the back of the array, say, $p_1 = 0, p_2 = n + 1$. Then, we define the operation as follows:
+
+\begin{algorithm}[H]
+\begin{algorithmic}[1]
+\Procedure{$PUSHS_1$}{$A, x$}
+    \If{$p_1 + 1 == p_2$}
+        \State \textbf{error} "Stack Overflow"
+    \EndIf
+    \State $p_1 \gets p_1 + 1$
+    \State $A[p_1] \gets x$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\begin{algorithmic}[1]
+\Procedure{$PUSHS_2$}{$A, x$}
+    \If{$p_1 + 1 == p_2$}
+        \State \textbf{error} "Stack Overflow"
+    \EndIf
+    \State $p_2 \gets p_2 - 1$
+    \State $A[p_2] \gets x$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\begin{algorithmic}[1]
+\Procedure{$POP_1$}{$A$}
+    \If{$p_1 == 0$}
+        \State \textbf{error} "Stack Underflow"
+        \Return
+    \EndIf
+    \State $x \gets A[p_1]$
+    \State $p_1 \gets p_1 - 1$
+    \Return $x$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\begin{algorithmic}[1]
+\Procedure{$POP_2$}{$A$}
+    \If{$p_2 == n + 1$}
+        \State \textbf{error} "Stack Underflow"
+        \Return
+    \EndIf
+    \State $x \gets A[p_2]$
+    \State $p_2 \gets p_2 + 1$
+    \Return $x$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\section{Question 8.3}
+
+\begin{algorithm}
+\caption{ENQUEUE operations}
+\begin{algorithmic}[1]
+\State $signal \gets 0$
+% ----------------------------------------------------------------------
+% ENQUEUE (入队) 操作
+% 假设 Q.size 是数组的最大容量，索引从 1 开始
+% ----------------------------------------------------------------------
+\Function{ENQUEUE}{$Q, x$}
+     \If{head == tail \textbf{and} signal == 1}
+        \State \textbf{error} "Queue Overflow"
+    \EndIf
+    \State $Q[Q.\text{tail}] \gets x$
+    \If{$Q.\text{tail} == Q.\text{size}$}
+        \State $Q.\text{tail} \gets 1$
+    \Else
+        \State $Q.\text{tail} \gets Q.\text{tail} + 1$
+    \EndIf
+    \If{head == tail}
+        \State $signal \gets 1$
+    \EndIf
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}
+\caption{DEQUEUE operations}
+\begin{algorithmic}[1]
+\State $signal \gets 0$
+\Function{DEQUEUE}{$Q$}
+    \If{head == tail \textbf{and} signal == -1}
+        \State \textbf{error} "Queue Underflow"
+    \EndIf
+    \State $x \gets Q[Q.\text{head}]$
+    \If{$Q.\text{head} == Q.\text{size}$}
+        \State $Q.\text{head} \gets 1$
+    \Else
+        \State $Q.\text{head} \gets Q.\text{head} + 1$
+    \EndIf
+    \If{head == tail}
+        \State $signal \gets -1$
+    \EndIf
+    \State \Return $x$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\newpage
+\section{Question 8.4}
+\subsection{Implementation}
+We use one stack to push and we use another stack to pop. Each time we push, we first pop the elements in the first stack into another stack, then we push the new element into the first stack, and we push back the elements in the second stack. When we pop, we just pop the first stack.
+\begin{algorithm}
+\caption{ENQUEUE operation}
+\begin{algorithmic}[1]
+\Function{ENQUEUE}{$Q, x$}
+    \While{not isEmpty($S_1$)}
+        \State push($S_2$, pop($S_1$))
+    \EndWhile
+    \State push($S_1$, $x$)
+    \While{not isEmpty($S_2$)}
+        \State push($S_1$, pop($S_2$))
+    \EndWhile
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}
+\caption{DEQUEUE operation}
+\begin{algorithmic}[1]
+\Function{DEQUEUE}{$Q$}
+    \Return pop($S_1$)
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Runtime}
+Each ENQUEUE operation takes $O(n)$(For the worst case, $\Theta(n)$) time since we need to pop all the elements in the first stack and push them back. Each DEQUEUE operation takes $\Theta(1)$ time since we just pop the first stack.
+
+\end{document}

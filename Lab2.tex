@@ -1,0 +1,246 @@
+\documentclass[12pt,a4paper,UTF8]{ctexart}
+\usepackage[top=2cm, bottom=3cm, left=2.5cm, right=2.5cm]{geometry} % 页边距
+\usepackage{amsmath,amssymb}    % 数学公式
+\usepackage{graphicx}           % 图片插入
+\usepackage{booktabs}           % 专业表格
+\usepackage{multirow}            % 表格跨行
+\usepackage{listings}
+\usepackage{bussproofs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{multirow}   % 合并行
+\usepackage{hhline}     % 绘制自定义水平线
+\usepackage{array}      % 调整列格式
+\usepackage[colorlinks=true]{hyperref} % 超链接
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathpartir}
+\usepackage{amsthm}
+\usepackage{longtable}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{algorithmicx}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\theoremstyle{plain}
+\newtheorem{theorem}{\indent Theorem}
+\newtheorem{lemma}[theorem]{\indent Lemma}
+\newtheorem{conjecture}[theorem]{\indent Conjecture}
+\newtheorem{note}[theorem]{\indent Notation}
+\newtheorem{proposition}[theorem]{\indent Proposition}
+\newtheorem{corollary}[theorem]{\indent 推论}
+\newtheorem{definition}{\indent Definition}
+\newtheorem{example}{\indent Example}
+\newtheorem{remark}{\indent Remark}
+\newenvironment{solution}{\begin{proof}[\indent\bf Solution]}{\end{proof}}
+\renewcommand{\proofname}{\indent\bf Proof}
+\lstset{
+ language=c++, % 设置语言
+ basicstyle=\ttfamily, % 设置字体族
+ breaklines=true, % 自动换行
+ keywordstyle=\bfseries\color{Aquamarine}, % 设置关键字为粗体，颜色为 NavyBlue
+ morekeywords={}, % 设置更多的关键字，用逗号分隔
+ emph={self}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置代码与边框的距离
+}
+\def\ctime{\bf{TIME}}
+\def\cspace{\bf{SPACE}}
+\def\ncone{\bf{NC^1}}
+\def\logsp{\bf{L}}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+
+\title{\bf{Lab2 Answers}}
+\author{Yanqiao Chen(12412115), SUSTech, Shenzhen\\
+        Instructor: Dr.Pietro S. Oliveto}
+
+\begin{document}
+\setlength{\arrayrulewidth}{0.4pt}
+\newcommand{\thickline}{\noalign{\hrule height 2pt}}
+
+\maketitle
+
+\section{Question 2.1}
+\begin{itemize}
+    \item $3n^2 + 5n - 2 = \Theta(n^2)$
+    \item $42 = \Theta(1)$
+    \item $4n^2\cdot(1 + \log n) - 2n^2 = \Theta(n^2\log n)$
+\end{itemize} 
+\section{Question 2.2} 
+\subsection{subquestion a}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$f(n)$ & $g(n)$ & $O$ & $o$ & $\Omega$ & $\omega$ & $\Theta$ \\
+\hline
+$\log n$ & $\sqrt{n}$ & \textbf{Yes}& \textbf{Yes} & \textbf{No} & \textbf{No}& \textbf{No}\\
+\hline
+$n$ & $\sqrt{n}$ & \textbf{No}& \textbf{No}&\textbf{Yes} &\textbf{Yes} & \textbf{No}\\
+\hline
+$n$ & $n\log n$ & \textbf{Yes}& \textbf{Yes}& \textbf{No}& \textbf{No}& \textbf{No}\\
+\hline
+$n^2$ & $n^2 + (\log n)^3$ &\textbf{Yes} & \textbf{No}& \textbf{Yes}&\textbf{No} & \textbf{Yes}\\
+\hline
+$2^n$ & $n^3$ & \textbf{No}& \textbf{No}& \textbf{Yes}& \textbf{Yes}& \textbf{No}\\
+\hline
+$2^{n/2}$ & $2^n$ & \textbf{Yes}& \textbf{Yes}& \textbf{No}& \textbf{No}& \textbf{No}\\
+\hline
+$\log_2 n$ & $\log_{10} n$ & \textbf{Yes}& \textbf{No}& \textbf{Yes}& \textbf{No}& \textbf{Yes}\\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Question 2.3} 
+\subsection{Algorithm A} 
+\begin{itemize} 
+    \item Line 1 is excuted for 1 times.
+    \item Line 4 is excuted for $n\times (n-2)$ times.
+    \item Line 5 is excuted for $n\times (n-2)$ times.
+    \item Line 6 is excuted for $n\times (n-2)$ times.
+\end{itemize} 
+The sum is $3n(n-2) + 1 = 3n^2 - 6n + 1 = \Theta(n^2)$ times as $c_1 n^2 \leq 3n^2 - 6n + 1 \leq c_2 n^2$ for $n\geq n_0$ 
+when choosing $n_0 = 3, c_1 = 1, c_2 = 3$.
+
+\subsection{Algorithm B} 
+\begin{itemize} 
+    \item Line 1 is excuted for 1 times.
+    \item Line 3 is excuted for $n$ times.
+    \item Line 5 is excuted for $\frac{n}{2}$ times.
+    \item Line 6 is excuted for $\frac{n}{2}$ times.
+\end{itemize} 
+The sum is $2n + 1 = \Theta(n)$ times as $c_1 n \leq 2n + 1 \leq c_2 n$ for $n\geq n_0$ 
+when choosing $n_0 = 1, c_1 = 1, c_2 = 3$.
+
+\subsection{Algorithm C} 
+\begin{itemize} 
+    \item Line 1 is excuted for 1 times.
+    \item Line 4 is excuted for $\sum_{i = 1}^n i$ times.
+    \item Line 5 is excuted for $n$ times.
+    \item Line 6 is excuted for 1 times.
+\end{itemize} 
+The sum is $1 + \frac{n(n + 1)}{2} + n + 1 = \frac{1}{2}n^2 + \frac{3}{2}n + 2= \Theta(n^2)$ times as 
+$c_1 n^2 \leq \frac{1}{2}n^2 + \frac{3}{2}n + 2 \leq c_2 n^2$ for $n\geq n_0$ 
+when choosing $n_0 = 1, c_1 = \frac{1}{4}, c_2 = 4$.
+
+\section{Question 2.4} 
+\subsection{subquestion 1} 
+\textbf{True}. This is because $O(\sqrt{n})\subseteq O(n)$. 
+
+
+\subsection{subquestion 2} 
+\textbf{False}. Say, take $\log n = o(n^2)$, we have $\lim_{n\to \infty}\frac{n + log n}{n} = 1$. This leads to a contradiction.
+
+\subsection{subquestion 3}
+\textbf{True}. We check $c_1 n\log n \leq 3n \log n + O(n) \leq c_2 n\log n$. For $n \geq n_0'$, take $f(n) = O(n)$
+\begin{align*} 
+    c_1 \leq 3 + \frac{f(n)}{n \log n} \leq c_2
+\end{align*} 
+We can see that there exsits $k$ such that $f(n) \leq kn$ for $n \geq n_0$，then since
+\begin{align*} 
+    \frac{k}{\log n} + 3\leq c_2
+\end{align*} 
+As $n$ increase, $\frac{k}{\log n}$ decrease. Take $n_0' = n_0, c_2 = \frac{k}{\log n_0} + 4$ and $c_1 = 3$ and we can conclude that 
+this statement is true.
+
+
+
+\subsection{Explanation} 
+Words "\textbf{At least}" make this statement meaningless. The notation $O(n^2)$ means the set of all the function 
+that guarantee that there exsits a $c$, for $n\geq n_0, f(n)\leq cg(n)$. Since $O(n^2)$ is a set of function, "at least" 
+is ambiguous. We cannot tell what is "least" in a set, as there is no order in a set.
+
+\section{Question 2.5} 
+
+\begin{algorithm}
+\caption{Matrix Multiplication}
+\begin{algorithmic}[1]
+\Procedure{Matrix-Multiply}{$A,B$}
+    \For{$i = 1$ to $n$}\Comment{This takes $a_1n$}
+        \For{$j = 1$ to $n$}\Comment{This takes $a_2n^2$}
+            \State $C[i,j] \gets 0$ \Comment{This takes $a_3n^2$}
+            \For{$k = 1$ to $n$} \Comment{This takes $a_4n^3$}
+                \State $C[i,j] \gets C[i,j] + A[i,k] \cdot B[k,j]$ \Comment{This takes $a_5n^3$}
+            \EndFor
+        \EndFor
+    \EndFor
+    \State \Return $C$ \Comment{This takes $a_6$}
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+\begin{proof}
+Thus, $T(n) = (a_4 + a_5)n^3 + (a_3 + a_2)n^2 + a_1 n + a_6 = an^3 + bn^2 + cn + d$. It can be conclude that runtime of matrix multiplication
+is $\Theta(n^3)$. As $a, b, c, d > 0$, we take $n_0 = 1, c_1 = a - \epsilon > 0, c_2 = a + b + c +d$, so 
+\begin{align*} 
+    (a-\epsilon)n^3 \leq an^3 + bn^2 + cn + d \leq (a +b + c+ d)n^3
+\end{align*} 
+\end{proof} 
+
+\section{Question 2.6} 
+
+
+
+\subsection{Correctness} 
+\begin{itemize}
+    \item Inner Loop Invariant: $A[j]$ is the smallest in $A[j\cdots n]$.
+    \item Outer Loop Invariant: $A[1\cdots i]$ not descending, and all the elements in the sorted part are smaller than those 
+                                in $A[i + 1\cdots n]$. 
+\end{itemize} 
+
+\paragraph{Inner} 
+\begin{itemize}
+\item Initialisation: There is only $A[n]$, the loop invariant is trivally true.
+\item Maintenance: Before this loop, $A[j]$ is the smallest in $A[j\cdots n]$. After the loop, if $A[j-1]$ is smaller, then $A[j - 1]$ is the smallest in $A[j-1\cdots n]$; If $A[j]$ is smaller, swap them and thus $A[j -1]$ is the smallest. The loop invariant is true as well.
+\item Termination: Finally, $A[i]$ is the smallest in $A[i\cdots n]$.
+\end{itemize} 
+
+\paragraph{Outer}
+\begin{itemize}
+\item Initialisation: There is only one elements in $A[1]$, nothing is sorted. The loop invariant is true.
+\item Maintenance: The outer loop invariant is true before the loop. From the inner loop, $A[i]$ will become the smallest in $A[i\cdots n]$. Besides, $A[i]$ is the biggest in $A[1\cdots i]$, otherwise, the inner loop invariant will not be true for from the first loop to the i-st loop.
+\item Termination: Finally, $A[1\cdots n]$ is not descending. The array is sorted. 
+\end{itemize} 
+The above finish the whole proof.
+
+\newpage 
+\subsection{Runtime Analysis} 
+\begin{algorithm}
+\caption{Bubble Sort Algorithm}
+\begin{algorithmic}[1]
+\Procedure{Bubble-Sort}{$A$}
+    \For{$i = 1$ to $A.length - 1$}\Comment{This takes $a_1n$}
+        \For{$j = A.length$ downto $i + 1$} \Comment{This takes $\sum_{i = 1}^{n -1}i$}
+            \If{$A[j] < A[j-1]$} \Comment{This takes $O(n^2)$}
+                \State exchange $A[j]$ with $A[j-1]$ \Comment{This takes $O(n^2)$}
+            \EndIf
+        \EndFor
+    \EndFor
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+Thus the $T(n) = a_1n + \frac{(n - 1)n}{2} + O(n^2) = \Theta(n^2)$, say, taking $n_0 = 1, c_1 = \frac{1}{4}$.
+We take $f(n) = O(n^2), g(n) = O(n^2)$, $n \geq n_1, f(n)\leq k_1 n^2$, $n \geq n_2, g(n)\leq k_2n^2$
+\begin{align*} 
+    T(n)\leq \frac{1}{2}n^2 + (a_1 - \frac{1}{2})n + (k_1 + k_2)n^2
+\end{align*}
+Then
+\begin{align*} 
+    \frac{1}{2} + (a_1 - \frac{1}{2})/n + (k_1 + k_2) \leq c_2
+\end{align*}
+take $c_2 = k_1+k_2+a_1$ will be fine. And we can conclude that 
+\begin{align*} 
+    T(n) = \Theta(n^2)
+\end{align*}
+
+\section{Question 2.7} 
+The code has been submitted on Online Judge.
+
+
+\end{document}

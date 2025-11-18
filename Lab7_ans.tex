@@ -1,0 +1,348 @@
+\documentclass[12pt,a4paper,UTF8]{ctexart}
+\usepackage[top=2cm, bottom=3cm, left=2.5cm, right=2.5cm]{geometry} % 页边距
+\usepackage{amsmath,amssymb}    % 数学公式
+\usepackage{graphicx}           % 图片插入
+\usepackage{booktabs}           % 专业表格
+\usepackage{listings}
+\usepackage{bussproofs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{hhline}     % 绘制自定义水平线
+\usepackage{array}      % 调整列格式
+\usepackage[colorlinks=true]{hyperref} % 超链接
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{forest}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathpartir}
+\usepackage{amsthm}
+\usepackage{longtable}
+\usepackage{algorithm}
+\usetikzlibrary{matrix, positioning}
+\usetikzlibrary{positioning,calc,arrows.meta}
+\usepackage{algpseudocode}
+\usepackage[english]{babel}
+\theoremstyle{plain}
+\newtheorem{theorem}{\indent Theorem}
+\newtheorem{lemma}[theorem]{\indent Lemma}
+\newtheorem{conjecture}[theorem]{\indent Conjecture}
+\newtheorem{note}[theorem]{\indent Notation}
+\newtheorem{proposition}[theorem]{\indent Proposition}
+\newtheorem{corollary}[theorem]{\indent 推论}
+\newtheorem{definition}{\indent Definition}
+\newtheorem{example}{\indent Example}
+\newtheorem{remark}{\indent Remark}
+\newenvironment{solution}{\begin{proof}[\indent\bf Solution]}{\end{proof}}
+\renewcommand{\proofname}{\indent\bf Proof}
+\lstset{
+ language=c++, % 设置语言
+ basicstyle=\ttfamily, % 设置字体族
+ breaklines=true, % 自动换行
+ keywordstyle=\bfseries\color{Aquamarine}, % 设置关键字为粗体，颜色为 NavyBlue
+ morekeywords={}, % 设置更多的关键字，用逗号分隔
+ emph={self}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置代码与边框的距离
+}
+
+
+
+\def\ctime{\bf{TIME}}
+\def\cspace{\bf{SPACE}}
+\def\ncone{\bf{NC^1}}
+\def\logsp{\bf{L}}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\Ex}[1]{\mathbb E\left[#1\right]}
+
+\title{\bf{Lab7 Answers}}
+\author{Yanqiao Chen(12412115), SUSTech, Shenzhen\\
+        Instructor: Dr.Pietro S. Oliveto}
+
+\begin{document}
+\setlength{\arrayrulewidth}{0.4pt}
+\newcommand{\thickline}{\noalign{\hrule height 2pt}}
+
+\maketitle
+
+\section{Question 7.1}
+
+For the initialization step:
+
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{0, 0, 0, 0}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+For the counting step:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{2, 3, 1, 1}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+For the adding step:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{2, 5, 6, 7}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+The last loop:
+\paragraph{1}C:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{2, 4, 6, 7}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+\paragraph{}B:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{0, 0, 0, 0, 1, 0, 0}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+
+\paragraph{2}C:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{2, 3, 6, 7}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+\paragraph{}B:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{0, 0, 0, 1, 1, 0, 0}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+
+\paragraph{3}C:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{2, 3, 6, 6}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+\paragraph{}B:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{0, 0, 0, 1, 1, 0, 3}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+
+\paragraph{4}C:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{2, 2, 6, 6}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+\paragraph{}B:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{0, 0, 1, 1, 1, 0, 3}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+
+\paragraph{5}C:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{1, 2, 6, 6}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+\paragraph{}B:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{0, 0, 1, 1, 1, 0, 3}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+
+\paragraph{6}C:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{1, 2, 5, 6}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+\paragraph{}B:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{0, 0, 1, 1, 1, 2, 3}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+
+\paragraph{7}C:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{0, 2, 5, 6}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+\paragraph{}B:
+\begin{center}
+\begin{tikzpicture}
+  \def\nums{0, 0, 1, 1, 1, 2, 3}
+  \foreach \x [count=\i] in \nums {
+    \node[draw, minimum size=1cm, minimum width=1.5cm] at (\i*1.5,0) {\x};
+  }
+\end{tikzpicture}
+\end{center}
+
+\section{Question 7.2}
+We prove this by using a loop invariant.
+\textbf{Loop Invariant: In C[1..i], each elements C[k] contains the number of elements less than or equal to k.}
+\begin{itemize} 
+    \item \textbf{Initialization:} At the beginning, A[1..1] contains the number of the smallest elements. As there is no smaller elements, from the previous loop, we know that the number is the total count of appearance of individual elements. Thus, the number is trivally equal to all the number of elements that is smaller than or equal to it.
+    \item \textbf{Maintenance:} Before the loop, the loop invariant holds. Thus, C[i-1] contains the number of elements that is smaller than or equal to the $i-1$. Thus, for C[i], we may divide the number into two parts: the number of elements that are smaller than $i$ and the number of the elements that are equal to the $i$. As there is no other number between $i-1$, thus C[i-1] trivally contatins the number of elements that are smaller than $i$. From the previous loop, we know that currently C[i] contains the number of elements that are equal to the $i$. Thus we plus them together and assign it to C[i], and then C[i] is the sum of the number of the elements that are smaller than $i$ and the number of the elements that are equal to $i$. Thus, the loop invariant holds. 
+    \item \textbf{Termination:} Eventually, in A[1..n], each elements C[k] contains the number of elements less than or equal to k. 
+\end{itemize}
+
+\section{Question 7.3}
+The algorithm \textbf{will not be stable but will sort the numbers.} We may assign each element with individual ID numbers. We take the array in the first question as example. We assign:
+\begin{enumerate}
+    \item 0
+    \item 2
+    \item 0
+    \item 1
+    \item 3
+    \item 1
+    \item 1
+\end{enumerate}
+If we rewrite this, we first encounter $0$, where the C[0] is $2$, then we place the first $0$ to place $2$. In the following step, we will find that 0 with index $1$ placed in index $2$, and the one with index $2$ placed in index $2$, which disobey the definition of "stable".
+\paragraph{}However, the algorithm will be able to sort. The simplest way to prove this is to reverse the whole array, and we still start the loop from $A.length$ to $1$, then this is equivalent to the previous counting-sort. As the Counting-sort is able to sort any permutation with maximum $k$ when the last loop goes from $A.length$ to $1$. Thus, the algorithm will still sort the array. As the reverse will not influence the array C, since it just count the number of each elements. Thus, the algorithm still sort this array, but it is not stable.
+
+
+\section{Question 7.4}
+
+
+\begin{algorithm}
+\begin{algorithmic}[1]
+\Procedure{Preprocessing}{$A, k$}
+    \State \text{let } $C[0 \dots k]$ \text{ be a new array}
+    \For{$i \leftarrow 0 \text{ to } k$}
+        \State $C[i] \leftarrow 0$
+    \EndFor
+    \For{$j \leftarrow 1 \text{ to } A.\text{length}$}
+        \State $C[A[j]] \leftarrow C[A[j]] + 1$
+    \EndFor
+    \For{$i \leftarrow 1 \text{ to } k$}
+        \State $C[i] \leftarrow C[i] + C[i-1]$
+    \EndFor
+
+    \Return{$C$}
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+Thus we may call this preprocessing in the following algorithm. If multiple queries is required, we only need to change the "If" parts into a loop, we suppose that there is only 1 query.
+
+\begin{algorithm}
+\begin{algorithmic}[1]
+\Procedure{CountingRange}{$A, k, a, b$}
+  \State $C \leftarrow \Call{Preprocessing}{A,B,k}$
+  \If{$a>0$}
+    \Return{$C[b]-C[a-1]$}
+  \Else
+    \Return{$C[b]$}
+  \EndIf
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\newpage
+
+
+\section{Question 7.5}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.6cm,
+    every node/.style={minimum width=0.8cm, minimum height=0.5cm, draw=black, anchor=center}
+]
+
+% 原始列表 (Reference)
+\node[draw=none, anchor=west] at (0, 0.5) {\textbf{Initial List:}};
+\matrix (initial) [matrix of nodes, anchor=north west] at (0, 0) {
+    COW & DOG & TUG & ROW & MOB & BOX & TAB & BAR & CAR & TAR & PIG & BIG & WOW \\
+};
+
+% Step 1: Sort by the third letter (Rightmost)
+\node[draw=none, anchor=west] at (0, -1.2) {\textbf{Pass 1: Sort by 3rd Letter}};
+\matrix (step1) [matrix of nodes, anchor=north west] at (0, -1.7) {
+    MOB & TAB & DOG & TUG & PIG & BIG & BAR & CAR & TAR & COW & ROW & WOW & BOX \\
+};
+
+% Step 2: Sort by the second letter (Middle)
+\node[draw=none, anchor=west] at (0, -3.2) {\textbf{Pass 2: Sort by 2nd Letter}};
+\matrix (step2) [matrix of nodes, anchor=north west] at (0, -3.7) {
+    TAB & BAR & CAR & TAR & PIG & BIG & MOB & DOG & COW & ROW & WOW & BOX & TUG \\
+};
+
+% Step 3: Sort by the first letter (Leftmost)
+\node[draw=none, anchor=west] at (0, -5.2) {\textbf{Pass 3: Sort by 1st Letter (Final Result)}};
+\matrix (step3) [matrix of nodes, anchor=north west] at (0, -5.7) {
+    BAR & BIG & BOX & CAR & COW & DOG & MOB & PIG & ROW & TAB & TAR & TUG & WOW \\
+};
+
+
+\end{tikzpicture}
+\end{center}
+
+
+\section{Question 7.6}
+\begin{enumerate}
+    \item \textbf{Stable.} This is because the insertion will stop once the elements is equal or less than the present element. Thus it will not change the original order. 
+    \item \textbf{Stable.} In the algorithm, in each merge, if the two elements are equal, the merge will put the one in the left array into the temporary array first.
+    \item \textbf{Not Stable.} Let us examine the array $[2,2,1]$. First we build up a max heap. Then we exchange the top and the back. Thus we have the first $2$ after the second $2$, say, $[1, 2(2nd), 2(1st)]$. Thus it is not stable.
+    \item \textbf{Not Stable.} Let us examine the array $[3,1,3,2]$.
+    First we find a pivot $2$, then we partition it to $[1, 3, 3, 2]$, then we change the pivot with the first $3$, and it become $[1, 2, 3(2nd), 3(1st)]$. Thus, it is not stable.
+\end{enumerate}
+
+\end{document}

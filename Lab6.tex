@@ -1,0 +1,208 @@
+\documentclass[12pt,a4paper,UTF8]{ctexart}
+\usepackage[top=2cm, bottom=3cm, left=2.5cm, right=2.5cm]{geometry} % 页边距
+\usepackage{amsmath,amssymb}    % 数学公式
+\usepackage{graphicx}           % 图片插入
+\usepackage{booktabs}           % 专业表格
+\usepackage{listings}
+\usepackage{bussproofs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{hhline}     % 绘制自定义水平线
+\usepackage{array}      % 调整列格式
+\usepackage[colorlinks=true]{hyperref} % 超链接
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{forest}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathpartir}
+\usepackage{amsthm}
+\usepackage{longtable}
+\usepackage{algorithm}
+\usetikzlibrary{positioning,calc,arrows.meta}
+\usepackage{algpseudocode}
+\usepackage{algorithmicx}
+\usepackage[english]{babel}
+\theoremstyle{plain}
+\newtheorem{theorem}{\indent Theorem}
+\newtheorem{lemma}[theorem]{\indent Lemma}
+\newtheorem{conjecture}[theorem]{\indent Conjecture}
+\newtheorem{note}[theorem]{\indent Notation}
+\newtheorem{proposition}[theorem]{\indent Proposition}
+\newtheorem{corollary}[theorem]{\indent 推论}
+\newtheorem{definition}{\indent Definition}
+\newtheorem{example}{\indent Example}
+\newtheorem{remark}{\indent Remark}
+\newenvironment{solution}{\begin{proof}[\indent\bf Solution]}{\end{proof}}
+\renewcommand{\proofname}{\indent\bf Proof}
+\lstset{
+ language=c++, % 设置语言
+ basicstyle=\ttfamily, % 设置字体族
+ breaklines=true, % 自动换行
+ keywordstyle=\bfseries\color{Aquamarine}, % 设置关键字为粗体，颜色为 NavyBlue
+ morekeywords={}, % 设置更多的关键字，用逗号分隔
+ emph={self}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置代码与边框的距离
+}
+
+
+
+\def\ctime{\bf{TIME}}
+\def\cspace{\bf{SPACE}}
+\def\ncone{\bf{NC^1}}
+\def\logsp{\bf{L}}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\Ex}[1]{\mathbb E\left[#1\right]}
+
+\title{\bf{Lab6 Answers}}
+\author{Yanqiao Chen(12412115), SUSTech, Shenzhen\\
+        Instructor: Dr.Pietro S. Oliveto}
+
+\begin{document}
+\setlength{\arrayrulewidth}{0.4pt}
+\newcommand{\thickline}{\noalign{\hrule height 2pt}}
+
+\maketitle
+
+\section{Question 6.1}
+\subsection{Correctness}
+The sorting algorithm is correct. We may prove the correctness of this algorithm by finding a loop invariant.
+Let \textbf{"The A[1..i] is in ascending order"} be the loop invariant.
+\begin{itemize} 
+        \item \textbf{Intialization:} Before the first iteration, i = 1, A[1..1] is one-element sequence, which is trivally in ascending order. Thus, the loop invariant holds.
+        \item \textbf{Maintenance:} Let us use a inner loop invariant: 
+        \textbf{"A[i] is bigger than or equal to all element in A[1..j]"}.
+        \begin{itemize}
+            \item \textbf{Initialization:} Before the iteration, there is no element. The loop invariant trivally holds.
+            \item \textbf{Maintenance:}Before the inner loop, the loop invariant holds. In the j-th iteration, if A[j] is bigger than A[i], than swap them. As A[i] < A[j] and A[i] is bigger than all elements in A[1..j-1], thus after the swap, A[i] becomes bigger than or equal to all the elements in A[1..j]. 
+            \item \textbf{Termination:} When j = n, A[i] is the biggest in A[1..j]. Thus it is bigger than A[i-1]. 
+        \end{itemize}
+        The inner loop shows that if A[1..i-1] is acsending. Then after the loop, A[1..i] will be ascending.
+        \item \textbf{Termination:} When the loop terminates, i = n. According to the loop invariant, A[1..n] is in ascending order. Thus, the algorithm is correct.
+\end{itemize}
+\textbf{Thus, the algorithm is correct.}
+\subsection{Runtime}
+The asymptotic times complexity of this algorithm is $\Theta(n^2)$, since there is a double loop from 1 to n.
+\section{Question 6.2} 
+We first sort the array $\{2, 4, 5, 6, 8, 9, 10, 12, 25\}$.
+\begin{enumerate} 
+        \item $P(X_{2,7}) = \frac{2}{7 - 2 + 1} = \frac{2}{6} = \frac{1}{3}$
+        \item $P(X_{8,9}) = \frac{2}{9 - 8 + 1} = \frac{2}{2} = 1$ 
+        \item $P(X_{1,9}) = \frac{2}{9 - 1 + 1} = \frac{2}{9}$
+        \item $P(X_{3,7}) = \frac{2}{7 - 3 + 1} = \frac{2}{5}$
+\end{enumerate}
+
+\section{Question 6.3}
+\begin{proof} 
+We may first recall the definition of the expected exchanges in Randomized Quick Sort.
+\begin{align*} 
+        \Ex{X} = \sum_{i = 1}^{n-1} \sum_{j = i+1}^{n} P(X_{i,j})
+\end{align*} 
+Thus, the target is to show that $\Ex{X} = \Omega(n \log n)$. It's obvious that 
+\begin{align*} 
+        \Ex{X} &= \sum_{i = 1}^{n-1} \sum_{j = i+1}^{n} P(X_{i,j}) \\
+               &= \sum_{i = 1}^{n-1} \sum_{j = i+1}^{n} \frac{2}{j - i + 1} \\
+               &= \sum_{i = 1}^{n-1} \sum_{k = 1}^{n - i} \frac{2}{k + 1} \\
+               &\geq \sum_{i = 1}^{\floor{n/2}} \sum_{k = 1}^{n-i} \frac{2}{k + 1} \\
+               &\geq \sum_{i = 1}^{\floor{n/2}} \sum_{k = 1}^{\floor{n/2}} \frac{2}{k + 1}  \\             
+               &\geq 2\sum_{i = 1}^{\floor{n/2}}\ln(n/2)  \\
+               &= \Omega(n \log n)
+\end{align*}
+Thus, we have shown that the expected number of exchanges in Randomized Quick Sort is $\Omega(n \log n)$. So the lower bound of 
+the expected runtime of Randomized Quick Sort is $\Omega(n \log n)$.
+\end{proof}
+\section{Question 6.4}
+We may draw the decision tree for array $\{1, 2, 3\}$ as below:
+\begin{center}
+\begin{tikzpicture}[
+    level distance=3cm,
+    level 1/.style={sibling distance=8cm},
+    level 2/.style={sibling distance=4cm},
+    level 3/.style={sibling distance=2.5cm},
+    decision/.style={draw, rectangle, fill=blue!20, minimum width=1.5cm, minimum height=1cm, align=center},
+    leaf/.style={draw, rectangle, fill=orange!30, rounded corners, minimum width=1cm, minimum height=1cm, align=center},
+    edge_label/.style={midway, font=\footnotesize, fill=white, inner sep=1pt}
+]
+
+% Root node
+\node[decision] {$A[1]:A[2]$}
+    child {
+        node[decision] {$A[1]:A[3]$}
+        child {
+            node[decision] {$A[2]:A[3]$}
+            child{
+                node[leaf] {1, 2, 3}
+                edge from parent node[left, edge_label] {$\leq$}
+            }
+            child{
+                node[leaf] {1, 3, 2}
+                edge from parent node[right, edge_label] {$>$}
+            }
+            edge from parent node[left, edge_label] {$\leq$}
+        }
+        child {
+            node[decision] {$A[2]:A[3]$}
+            child {
+                node[leaf] {3, 1, 2}
+                edge from parent node[left, edge_label] {$\leq$}
+            }
+            child{
+                node[leaf] {3, 2, 1}
+                edge from parent node[right, edge_label] {$>$}
+            }
+            edge from parent node[right, edge_label] {$>$}
+        }
+    edge from parent node[left, edge_label] {$\leq$}
+    }
+    child {
+        node[decision] {$A[2]:A[3]$}
+        child {
+            node[decision] {$A[2]:A[3]$}
+                child {
+                        node[leaf] {2, 1, 3}
+                        edge from parent node[left, edge_label] {$\leq$}
+                }
+                child {
+                        node[leaf] {2, 3, 1}
+                        edge from parent node[right, edge_label] {$>$}
+                }
+                edge from parent node[left, edge_label] {$\leq$}
+        }
+        child {
+            node[decision] {$A[2]:A[3]$}
+            child {
+                node[leaf] {3, 2, 1}
+                edge from parent node[left, edge_label] {$\leq$}
+            }
+            child {
+                node[leaf] {3, 1, 2}
+                edge from parent node[right, edge_label] {$>$}
+            }
+            edge from parent node[right, edge_label] {$>$}
+        }
+    edge from parent node[right, edge_label] {$>$}
+    };
+\end{tikzpicture}
+\end{center}
+
+
+\section{Question 6.5}
+The smallest possible depth of the decision tree for sorting $n$ elements is $n - 1$.
+\begin{proof} Considering the array is already sorted in ascending order, we only need $n-1$ comparisions to confirm it. 
+Suppose that there exists a depth smaller than $n$. Then a there is at least a pair of adjacent elements that has not been compared.
+Since we don't know the relation between the two elements, we can easily construct a counterexample to make the algorithm give wrong answer, say, denote the pair to be $(i, i+1)$, let $a_{i} \geq a_{i + 1} \leq a_{i + 2}$, then the algorithm implements the wrong operation. Thus, the smallest possible depth of the decision tree for sorting $n$ elements is $n - 1$.
+\end{proof}
+
+
+\section{Question 6.6}
+The code has been submitted to the Online Judge and passed all the test cases.
+
+
+\end{document}

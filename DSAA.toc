@@ -1,0 +1,42 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{\numberline {第一章\hspace {.3em}}引论}{5}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Computation Model}{5}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}RAM}{5}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}伪代码（Pseudocode）}{5}{subsection.1.1.2}%
+\contentsline {section}{\numberline {1.2}循环不变式（Loop Invariant）: Proof of Correctness}{5}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}循环不变式的结构}{5}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}如何书写标准的循环不变式}{6}{subsection.1.2.2}%
+\contentsline {section}{\numberline {1.3}渐进复杂度（Asymptotic Complexity）}{6}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Big O Notation}{6}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}平均复杂度}{7}{subsection.1.3.2}%
+\contentsline {paragraph}{}{7}{paragraph*.2}%
+\contentsline {subsection}{\numberline {1.3.3}分析算法的渐进复杂度}{7}{subsection.1.3.3}%
+\contentsline {paragraph}{}{7}{paragraph*.3}%
+\contentsline {paragraph}{}{7}{paragraph*.4}%
+\contentsline {section}{\numberline {1.4}分治}{8}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}证明分治算法的正确性}{8}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}分治算法的效率分析}{8}{subsection.1.4.2}%
+\contentsline {chapter}{\numberline {第二章\hspace {.3em}}排序（Sorting）}{9}{chapter.2}%
+\contentsline {section}{\numberline {2.1}$O(n^2)$系列排序}{9}{section.2.1}%
+\contentsline {section}{\numberline {2.2}$O(n\log n)$系列排序}{12}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}归并排序}{12}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}快速排序}{13}{subsection.2.2.2}%
+\contentsline {paragraph}{}{13}{paragraph*.5}%
+\contentsline {paragraph}{}{14}{paragraph*.6}%
+\contentsline {subsection}{\numberline {2.2.3}堆排序}{15}{subsection.2.2.3}%
+\contentsline {section}{\numberline {2.3}$O(n)$系列排序：不基于比较的排序}{16}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}计数排序}{16}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}基数排序}{17}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}随机化算法（Randomized Algorithms）}{18}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Randomized-QuickSort}{18}{subsection.2.4.1}%
+\contentsline {section}{\numberline {2.5}基于比较的排序下界}{20}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}比较排序的下界}{20}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}证明基于比较排序的下界}{20}{subsection.2.5.2}%
+\contentsline {chapter}{\numberline {第三章\hspace {.3em}}数据结构}{21}{chapter.3}%
+\contentsline {section}{\numberline {3.1}栈、队列、链表、堆}{21}{section.3.1}%
+\contentsline {section}{\numberline {3.2}二叉搜索树}{21}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}朴素二叉树}{21}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}AVL树}{25}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}红黑树}{25}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Splay树}{25}{subsection.3.2.4}%
+\contentsline {chapter}{\numberline {第四章\hspace {.3em}}动态规划}{27}{chapter.4}%
